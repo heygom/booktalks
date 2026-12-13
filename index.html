@@ -84,6 +84,24 @@
       margin-top: 2px;
     }
 
+    .btn-report {
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-report:hover {
+      background: var(--primary-hover);
+    }
+
     /* Controls Bar */
     .controls-bar {
       display: flex;
@@ -242,7 +260,7 @@
 
     /* Main Content */
     main {
-      padding: 24px 0 60px;
+      padding: 16px 0 60px;
     }
 
     /* List View Cards */
@@ -632,26 +650,18 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 10px;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       text-decoration: none;
-      transition: opacity 0.15s ease;
+      background: var(--primary);
+      color: #ffffff;
+      transition: background 0.15s ease;
     }
 
     .btn-map:hover {
-      opacity: 0.88;
-    }
-
-    .btn-map.naver {
-      background: #03c75a;
-      color: #ffffff;
-    }
-
-    .btn-map.kakao {
-      background: #fee500;
-      color: #191919;
+      background: var(--primary-hover);
     }
 
     .modal-cta {
@@ -665,6 +675,8 @@
       border-radius: 10px;
       text-decoration: none;
       font-size: 15px;
+      border: none;
+      cursor: pointer;
     }
 
     .modal-cta:hover {
@@ -677,6 +689,26 @@
       color: var(--text-muted);
       text-align: center;
       line-height: 1.45;
+    }
+
+    /* Report Modal Template Box */
+    .report-template-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13px;
+      color: var(--text-main);
+      white-space: pre-line;
+      line-height: 1.6;
+      margin: 14px 0 16px;
+      font-family: inherit;
+    }
+
+    .report-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     /* Region Order Modal */
@@ -752,6 +784,7 @@
           <h1 id="siteTitleBtn" title="클릭하여 새로고침">전국 북토크 캘린더</h1>
           <p>전국의 독립서점, 도서관, 출판사가 여는 저자와의 만남 일정</p>
         </div>
+        <button type="button" class="btn-report" id="openReportModalBtn">+ 일정 제보하기</button>
       </div>
 
       <div class="controls-bar">
@@ -809,11 +842,36 @@
       <div class="modal-info-list" id="modalInfoList"></div>
       <div class="modal-desc" id="modalDesc"></div>
       <div class="modal-map-links" id="modalMapLinks" style="display: none;">
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-map naver" id="naverMapLink">네이버 지도</a>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-map kakao" id="kakaoMapLink">카카오 지도</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-map" id="naverMapLink">네이버 지도</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-map" id="kakaoMapLink">카카오 지도</a>
       </div>
       <a href="#" target="_blank" rel="noopener noreferrer" class="modal-cta" id="modalLink">안내 페이지 바로가기</a>
       <p class="modal-notice">※ 기재된 정보는 실제와 다를 수 있으니, 정확한 내용은 안내 페이지에서 확인해 주세요.</p>
+    </div>
+  </div>
+
+  <!-- Report Modal -->
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeReportModal" aria-label="닫기">×</button>
+      <h2 class="modal-title">북토크 일정 제보하기</h2>
+      <p style="font-size: 13.5px; color: var(--text-sub); line-height: 1.55;">
+        캘린더에 등록하고 싶은 북토크·저자 강연 일정이 있다면 아래 양식을 복사해 제보해 주세요. 확인 후 순차적으로 반영하겠습니다.
+      </p>
+      <div class="report-template-box" id="reportTemplateText">[북토크 일정 제보]
+- 행사명:
+- 작가/출연:
+- 일시(날짜 및 시간):
+- 지역(예: 서울, 경기/인천, 부산/울산/경남 등):
+- 장소명 및 주소:
+- 참가비:
+- 안내 페이지 링크(URL):
+- 기타 소개:</div>
+      <div class="report-actions">
+        <button type="button" class="modal-cta" id="copyReportTemplateBtn">제보 양식 복사하기</button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-detail" id="reportFormLink" style="display: none; text-align: center; padding: 11px;">제보 폼 바로가기</a>
+        <a href="#" class="btn-detail" id="reportEmailLink" style="display: none; text-align: center; padding: 11px;">이메일로 제보하기</a>
+      </div>
     </div>
   </div>
 
@@ -834,6 +892,8 @@
   <script>
     const MANIFEST_URL = "./data/manifest.json";
     const REGION_ORDER_STORAGE_KEY = "booktalk_region_custom_order_v1";
+    const REPORT_FORM_URL = ""; // 필요 시 구글 폼 URL 입력
+    const REPORT_EMAIL = "";    // 필요 시 제보 수신 이메일 입력
 
     let manifestData = null;
     const loadedMonths = new Set();
@@ -1335,6 +1395,46 @@
           window.location.reload();
         });
       }
+
+      // Report Modal setup
+      const reportModal = document.getElementById("reportModal");
+      const reportFormLink = document.getElementById("reportFormLink");
+      const reportEmailLink = document.getElementById("reportEmailLink");
+      const copyReportTemplateBtn = document.getElementById("copyReportTemplateBtn");
+
+      if (REPORT_FORM_URL) {
+        reportFormLink.href = REPORT_FORM_URL;
+        reportFormLink.style.display = "block";
+      }
+      if (REPORT_EMAIL) {
+        const subject = encodeURIComponent("[전국 북토크 캘린더] 일정 제보");
+        const body = encodeURIComponent(document.getElementById("reportTemplateText").textContent);
+        reportEmailLink.href = `mailto:${REPORT_EMAIL}?subject=${subject}&body=${body}`;
+        reportEmailLink.style.display = "block";
+      }
+
+      document.getElementById("openReportModalBtn").addEventListener("click", () => {
+        copyReportTemplateBtn.textContent = "제보 양식 복사하기";
+        reportModal.classList.add("show");
+      });
+      document.getElementById("closeReportModal").addEventListener("click", () => {
+        reportModal.classList.remove("show");
+      });
+      reportModal.addEventListener("click", e => {
+        if (e.target === reportModal) reportModal.classList.remove("show");
+      });
+      copyReportTemplateBtn.addEventListener("click", async () => {
+        const text = document.getElementById("reportTemplateText").textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          copyReportTemplateBtn.textContent = "복사되었습니다!";
+          setTimeout(() => {
+            copyReportTemplateBtn.textContent = "제보 양식 복사하기";
+          }, 2000);
+        } catch (err) {
+          alert("클립보드 복사에 실패했습니다. 위 양식을 직접 선택해 복사해 주세요.");
+        }
+      });
 
       const searchInput = document.getElementById("searchInput");
       const clearSearchBtn = document.getElementById("clearSearchBtn");
