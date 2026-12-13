@@ -1156,16 +1156,16 @@
             <span class="card-fee">${escapeHtml(item.fee || "무료")}</span>
             <div class="card-actions">
               <button type="button" class="btn-detail" data-id="${escapeHtml(item.id)}">상세보기</button>
-              ${item.link ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="btn-link">신청</a>` : ""}
             </div>
           </div>
         </article>
       `).join("");
 
       grid.querySelectorAll(".btn-detail").forEach(btn => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
           const id = btn.getAttribute("data-id");
-          const target = allTalks.find(t => t.id === id);
+          const target = allTalks.find(t => String(t.id) === String(id));
           if (target) openDetailModal(target);
         });
       });
@@ -1229,9 +1229,10 @@
       gridEl.innerHTML = html;
 
       gridEl.querySelectorAll(".cal-event").forEach(el => {
-        el.addEventListener("click", () => {
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
           const id = el.getAttribute("data-id");
-          const target = allTalks.find(t => t.id === id);
+          const target = allTalks.find(t => String(t.id) === String(id));
           if (target) openDetailModal(target);
         });
       });
@@ -1406,6 +1407,22 @@
         saveCustomRegionOrder(tempOrderList);
         renderRegionTabs();
         orderModal.classList.remove("show");
+      });
+
+      document.addEventListener("click", (e) => {
+        const detailBtn = e.target.closest(".btn-detail");
+        if (detailBtn) {
+          const id = detailBtn.getAttribute("data-id");
+          const target = allTalks.find(t => String(t.id) === String(id));
+          if (target) openDetailModal(target);
+          return;
+        }
+        const calEvent = e.target.closest(".cal-event");
+        if (calEvent) {
+          const id = calEvent.getAttribute("data-id");
+          const target = allTalks.find(t => String(t.id) === String(id));
+          if (target) openDetailModal(target);
+        }
       });
 
       initData();
