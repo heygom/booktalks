@@ -1,0 +1,32 @@
+[
+  {
+    "id": 201,
+    "title": "새해 첫 북토크: 천천히 읽는 철학",
+    "author": "김상욱",
+    "region": "대전/충청",
+    "datetime": "2027-01-10 14:00",
+    "place": "도룡책방",
+    "address": "대전 유성구 도룡로 122",
+    "fee": "15,000원",
+    "capacity": "30명",
+    "host": "도룡책방",
+    "status": "open",
+    "description": "새해를 맞아 책 읽기와 사유의 시간을 함께 나누는 자리입니다.",
+    "link": "https://example.com/201"
+  },
+  {
+    "id": 202,
+    "title": "제주의 겨울과 기록 북토크",
+    "author": "오은",
+    "region": "제주",
+    "datetime": "2027-01-17 16:00",
+    "place": "만춘서점",
+    "address": "제주 제주시 애월읍 애월해안로 632",
+    "fee": "20,000원",
+    "capacity": "20명",
+    "host": "만춘서점",
+    "status": "closed",
+    "description": "모집이 마감된 상태의 표시를 확인하기 위한 테스트 항목입니다.",
+    "link": "https://example.com/202"
+  }
+]

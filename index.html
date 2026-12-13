@@ -55,6 +55,13 @@
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text);
+      cursor: pointer;
+      display: inline-block;
+      transition: color 0.15s;
+    }
+
+    .title-wrap h1:hover {
+      color: var(--accent);
     }
 
     .title-wrap p {
@@ -68,20 +75,6 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-    }
-
-    .sync-badge {
-      font-size: 0.8rem;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .sync-badge.error {
-      background: #feeceb;
-      color: #b42318;
     }
 
     .btn-outline {
@@ -666,12 +659,10 @@
   <div class="container">
     <div class="header-top">
       <div class="title-wrap">
-        <h1>전국 북토크 캘린더</h1>
+        <h1 id="siteTitleBtn" title="클릭하여 새로고침">전국 북토크 캘린더</h1>
         <p>전국의 독립서점, 도서관, 출판사가 여는 저자와의 만남 일정</p>
       </div>
       <div class="status-controls">
-        <span id="syncBadge" class="sync-badge">시트 불러오는 중...</span>
-        <button id="refreshBtn" class="btn-outline" type="button">새로고침</button>
         <button id="openReportBtn" class="btn-report" type="button">+ 북토크 일정 제보</button>
       </div>
     </div>
@@ -785,17 +776,18 @@
 </div>
 
 <script>
-  // 1. 연결된 구글 스프레드시트 CSV 주소
-  const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vREydpcc4Kan6F4-Vwc7RFIs6ibF0H8idbYFQFUSj4Ink-hNop3k3EB3vGacTFzeGuiqdm8EtNlVgQg/pub?gid=1454354106&single=true&output=csv";
+  // 1. 데이터 디렉토리 경로 (data/manifest.json 및 data/연도/event-YYYY-MM.json)
+  const DATA_BASE_DIR = "./data";
 
   // 2. 제보 접수용 외부 폼(구글 폼 등) 또는 이메일 설정
   const REPORT_FORM_URL = "";
   const REPORT_EMAIL = "";
 
+  // 기본 지역 리스트 (가나다순 정렬)
   const DEFAULT_REGIONS = [
-    "서울", "경기/인천", "부산/울산/경남", "대구/경북",
-    "대전/충청", "광주/전라", "강원", "제주", "온라인"
-  ];
+    "강원", "경기/인천", "광주/전라", "대구/경북",
+    "대전/충청", "부산/울산/경남", "서울", "온라인", "제주"
+  ].sort((a, b) => a.localeCompare(b, "ko"));
 
   const FALLBACK_DATA = [
     {
@@ -816,6 +808,8 @@
   ];
 
   let allTalks = [];
+  let availableMonths = [];
+  const loadedMonthSet = new Set();
   let selectedRegion = "전체";
   let selectedStatus = "all";
   let searchQuery = "";
@@ -842,121 +836,144 @@
     return [...DEFAULT_REGIONS];
   }
 
-  function parseCSV(text) {
-    const rows = [];
-    let row = [];
-    let current = "";
-    let inQuotes = false;
-
-    for (let i = 0; i < text.length; i++) {
-      const char = text[i];
-      const next = text[i + 1];
-
-      if (inQuotes) {
-        if (char === '"' && next === '"') {
-          current += '"';
-          i++;
-        } else if (char === '"') {
-          inQuotes = false;
-        } else {
-          current += char;
-        }
-      } else {
-        if (char === '"') {
-          inQuotes = true;
-        } else if (char === ",") {
-          row.push(current.trim());
-          current = "";
-        } else if (char === "\r" && next === "\n") {
-          row.push(current.trim());
-          rows.push(row);
-          row = [];
-          current = "";
-          i++;
-        } else if (char === "\n" || char === "\r") {
-          row.push(current.trim());
-          rows.push(row);
-          row = [];
-          current = "";
-        } else {
-          current += char;
-        }
-      }
-    }
-    if (current.length > 0 || row.length > 0) {
-      row.push(current.trim());
-      rows.push(row);
-    }
-    return rows.filter(r => r.some(cell => cell !== ""));
+  function formatYearMonth(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+    return `${y}-${m}`;
   }
 
-  function mapRowsToTalks(rows) {
-    if (rows.length < 2) return [];
-    const headers = rows[0].map(h => h.replace(/^\uFEFF/, "").trim());
-    const idx = (names) => headers.findIndex(h => names.includes(h));
-
-    const iTitle = idx(["제목", "title"]);
-    const iAuthor = idx(["저자", "진행자", "author"]);
-    const iRegion = idx(["지역", "region"]);
-    const iDatetime = idx(["일시", "날짜", "datetime", "date"]);
-    const iPlace = idx(["장소", "서점", "place"]);
-    const iAddress = idx(["주소", "도로명주소", "address"]);
-    const iFee = idx(["참가비", "비용", "fee"]);
-    const iCapacity = idx(["정원", "인원", "capacity"]);
-    const iHost = idx(["주최", "주관", "host"]);
-    const iStatus = idx(["상태", "status"]);
-    const iDesc = idx(["소개", "설명", "내용", "description"]);
-    const iLink = idx(["신청링크", "링크", "url", "link"]);
-
-    return rows.slice(1).map((r, index) => {
-      const rawStatus = (r[iStatus] || "open").toLowerCase();
-      const status = (rawStatus === "closed" || rawStatus === "마감" || rawStatus === "종료") ? "closed" : "open";
-      return {
-        id: index + 1,
-        title: r[iTitle] || "제목 없음",
-        author: r[iAuthor] || "-",
-        region: r[iRegion] || "기타",
-        datetime: r[iDatetime] || "",
-        place: r[iPlace] || "-",
-        address: r[iAddress] || "",
-        fee: formatNumberCommas(r[iFee] || "무료"),
-        capacity: formatNumberCommas(r[iCapacity] || "-"),
-        host: r[iHost] || "-",
-        status,
-        description: r[iDesc] || "",
-        link: r[iLink] || ""
-      };
-    }).filter(item => item.title && item.title !== "제목 없음");
+  function getEventFileUrl(ym, forceReload = false) {
+    const year = ym.slice(0, 4);
+    const base = `${DATA_BASE_DIR}/${year}/event-${ym}.json`;
+    return forceReload ? `${base}?_t=${Date.now()}` : base;
   }
 
-  async function loadSheetData() {
-    const badge = document.getElementById("syncBadge");
-    badge.textContent = "시트 불러오는 중...";
-    badge.classList.remove("error");
+  function extractMonthsFromManifest(manifest) {
+    const yearsObj = (manifest && manifest.years && typeof manifest.years === "object")
+      ? manifest.years
+      : null;
+
+    if (!yearsObj) return [];
+
+    return Object.keys(yearsObj)
+      .filter((yr) => /^\d{4}$/.test(yr))
+      .sort()
+      .flatMap((yr) => {
+        const entry = yearsObj[yr];
+        const rawList = Array.isArray(entry)
+          ? entry
+          : (entry && Array.isArray(entry.months) ? entry.months : []);
+
+        return rawList
+          .map((m) => String(m).trim())
+          .map((m) => (/^\d{2}$/.test(m) ? `${yr}-${m}` : m))
+          .filter((ym) => /^\d{4}-\d{2}$/.test(ym) && ym.startsWith(`${yr}-`));
+      })
+      .sort();
+  }
+
+  function normalizeTalks(rawData) {
+    const list = Array.isArray(rawData)
+      ? rawData
+      : (rawData && Array.isArray(rawData.events) ? rawData.events : []);
+
+    return list
+      .map((item, index) => {
+        if (!item || typeof item !== "object") return null;
+        const title = String(item.title || item["제목"] || "").trim();
+        if (!title || title === "제목 없음") return null;
+
+        const rawStatus = String(item.status || item["상태"] || "open").trim().toLowerCase();
+        const status = (rawStatus === "closed" || rawStatus === "마감" || rawStatus === "종료") ? "closed" : "open";
+
+        return {
+          id: item.id ?? `${title}-${index}`,
+          title,
+          author: String(item.author || item["저자"] || item["진행자"] || "-").trim(),
+          region: String(item.region || item["지역"] || "기타").trim(),
+          datetime: String(item.datetime || item["일시"] || item.date || item["날짜"] || "").trim(),
+          place: String(item.place || item["장소"] || item["서점"] || "-").trim(),
+          address: String(item.address || item["주소"] || item["도로명주소"] || "").trim(),
+          fee: formatNumberCommas(item.fee || item["참가비"] || item["비용"] || "무료"),
+          capacity: formatNumberCommas(item.capacity || item["정원"] || item["인원"] || "-"),
+          host: String(item.host || item["주최"] || item["주관"] || "-").trim(),
+          status,
+          description: String(item.description || item["소개"] || item["설명"] || item["내용"] || "").trim(),
+          link: String(item.link || item["신청링크"] || item["링크"] || item.url || "").trim()
+        };
+      })
+      .filter(Boolean);
+  }
+
+  function mergeTalks(newItems) {
+    const map = new Map();
+    for (const item of allTalks) {
+      map.set(`${item.title}__${item.datetime}__${item.place}`, item);
+    }
+    for (const item of newItems) {
+      map.set(`${item.title}__${item.datetime}__${item.place}`, item);
+    }
+    allTalks = Array.from(map.values());
+  }
+
+  async function fetchMonthJson(ym, forceReload = false) {
+    if (!forceReload && loadedMonthSet.has(ym)) return [];
+    const url = getEventFileUrl(ym, forceReload);
+    const res = await fetch(url, { cache: forceReload ? "no-store" : "default" });
+    if (!res.ok) return [];
+    const jsonData = await res.json();
+    loadedMonthSet.add(ym);
+    return normalizeTalks(jsonData);
+  }
+
+  async function loadMonthlyData(forceReload = false) {
+    if (forceReload) {
+      allTalks = [];
+      loadedMonthSet.clear();
+    }
+
+    const now = new Date();
+    const currentYM = formatYearMonth(now);
+    currentCalDate = new Date(now.getFullYear(), now.getMonth(), 1);
 
     try {
-      const url = `${GOOGLE_SHEET_CSV_URL}&_t=${Date.now()}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("Network response error");
-      const csvText = await res.text();
-      const rows = parseCSV(csvText);
-      const parsed = mapRowsToTalks(rows);
+      const manifestUrl = `${DATA_BASE_DIR}/manifest.json${forceReload ? `?_t=${Date.now()}` : ""}`;
+      const mRes = await fetch(manifestUrl, { cache: forceReload ? "no-store" : "default" });
+      if (!mRes.ok) throw new Error("Manifest not found");
 
-      if (parsed.length === 0) throw new Error("Empty sheet");
-      allTalks = parsed;
-      badge.textContent = `구글 시트 연동됨 (${allTalks.length.toLocaleString("ko-KR")}건)`;
+      const manifest = await mRes.json();
+      availableMonths = extractMonthsFromManifest(manifest);
 
-      const firstDate = parseDateObj(allTalks[0].datetime);
-      if (firstDate) currentCalDate = new Date(firstDate.getFullYear(), firstDate.getMonth(), 1);
+      // 현재 월 및 미래 월만 우선 로드 (과거 월은 초기 로드 제외)
+      const targetMonths = availableMonths.filter(ym => ym >= currentYM);
+      if (targetMonths.length === 0 && availableMonths.includes(currentYM)) {
+        targetMonths.push(currentYM);
+      }
+
+      const results = await Promise.all(targetMonths.map(ym => fetchMonthJson(ym, forceReload)));
+      mergeTalks(results.flat());
     } catch (err) {
-      console.warn("시트 로드 실패, 샘플 데이터 사용:", err);
+      console.warn("월별 manifest 로드 실패, 샘플 데이터 사용:", err);
       allTalks = [...FALLBACK_DATA];
-      badge.textContent = "샘플 데이터 표시 중";
-      badge.classList.add("error");
     }
 
     renderRegionChips();
     render();
+  }
+
+  async function ensureMonthLoadedForCalendar(dateObj) {
+    const ym = formatYearMonth(dateObj);
+    if (loadedMonthSet.has(ym)) return;
+    if (availableMonths.length > 0 && !availableMonths.includes(ym)) return;
+
+    try {
+      const items = await fetchMonthJson(ym, false);
+      if (items.length > 0) {
+        mergeTalks(items);
+      }
+    } catch (e) {
+      console.warn(`${ym} 일정 로드 실패:`, e);
+    }
   }
 
   function parseDateObj(dtStr) {
@@ -971,6 +988,15 @@
       Number(match[4] || 0),
       Number(match[5] || 0)
     );
+  }
+
+  function isPastEvent(dtStr) {
+    const eventDate = parseDateObj(dtStr);
+    if (!eventDate) return false;
+    const now = new Date();
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const startOfEventDay = new Date(eventDate.getFullYear(), eventDate.getMonth(), eventDate.getDate());
+    return startOfEventDay < startOfToday;
   }
 
   function formatKoreanDate(dtStr) {
@@ -1005,6 +1031,7 @@
   function getFilteredTalks() {
     const q = searchQuery.toLowerCase().trim();
     const filtered = allTalks.filter(item => {
+      if (isPastEvent(item.datetime)) return false;
       const matchRegion = selectedRegion === "전체" || item.region === selectedRegion;
       const matchStatus = selectedStatus === "all" || item.status === selectedStatus;
       const matchQuery = !q || [item.title, item.author, item.place, item.region, item.host]
@@ -1045,7 +1072,7 @@
     }
 
     container.innerHTML = list.map(item => `
-      <article class="card" data-id="${item.id}">
+      <article class="card" data-id="${escapeHtml(item.id)}">
         <div>
           <div class="card-badges">
             <span class="badge-region">${escapeHtml(item.region)}</span>
@@ -1113,7 +1140,7 @@
         <div class="cal-cell ${isOther ? "other-month" : ""} ${isToday ? "today" : ""}">
           <div class="cal-date-num">${cellDate.getDate()}</div>
           ${dayEvents.map(ev => `
-            <div class="cal-event ${ev.status}" data-id="${ev.id}" title="${escapeHtml(ev.title)}">
+            <div class="cal-event ${ev.status}" data-id="${escapeHtml(ev.id)}" title="${escapeHtml(ev.title)}">
               [${escapeHtml(ev.region)}] ${escapeHtml(ev.title)}
             </div>
           `).join("")}
@@ -1240,6 +1267,17 @@
   }
 
   // 이벤트 연결
+  document.getElementById("siteTitleBtn").addEventListener("click", () => {
+    selectedRegion = "전체";
+    selectedStatus = "all";
+    searchQuery = "";
+    document.getElementById("searchInput").value = "";
+    document.querySelectorAll(".status-tab").forEach(b => {
+      b.classList.toggle("active", b.dataset.status === "all");
+    });
+    loadMonthlyData(true);
+  });
+
   document.getElementById("searchInput").addEventListener("input", (e) => {
     searchQuery = e.target.value;
     render();
@@ -1273,23 +1311,24 @@
     render();
   });
 
-  document.getElementById("prevMonthBtn").addEventListener("click", () => {
+  document.getElementById("prevMonthBtn").addEventListener("click", async () => {
     currentCalDate = new Date(currentCalDate.getFullYear(), currentCalDate.getMonth() - 1, 1);
+    await ensureMonthLoadedForCalendar(currentCalDate);
     render();
   });
 
-  document.getElementById("nextMonthBtn").addEventListener("click", () => {
+  document.getElementById("nextMonthBtn").addEventListener("click", async () => {
     currentCalDate = new Date(currentCalDate.getFullYear(), currentCalDate.getMonth() + 1, 1);
+    await ensureMonthLoadedForCalendar(currentCalDate);
     render();
   });
 
-  document.getElementById("todayMonthBtn").addEventListener("click", () => {
+  document.getElementById("todayMonthBtn").addEventListener("click", async () => {
     const now = new Date();
     currentCalDate = new Date(now.getFullYear(), now.getMonth(), 1);
+    await ensureMonthLoadedForCalendar(currentCalDate);
     render();
   });
-
-  document.getElementById("refreshBtn").addEventListener("click", loadSheetData);
 
   document.getElementById("closeDetailBtn").addEventListener("click", () => {
     document.getElementById("detailModal").classList.remove("open");
@@ -1332,7 +1371,7 @@
   });
 
   // 초기 실행
-  loadSheetData();
+  loadMonthlyData(false);
 </script>
 </body>
 </html>

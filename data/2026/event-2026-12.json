@@ -1,0 +1,62 @@
+[
+  {
+    "id": 101,
+    "title": "초겨울 산문집 출간 기념 낭독회 (지난 일정 테스트용)",
+    "author": "박정민",
+    "region": "서울",
+    "datetime": "2026-12-05 19:00",
+    "place": "책방 연남",
+    "address": "서울 마포구 성미산로 190",
+    "fee": "15,000원",
+    "capacity": "25명",
+    "host": "책방 연남",
+    "status": "closed",
+    "description": "첫 화면에서는 지난 일정으로 분류되어 보이지 않아야 하는 테스트 항목입니다.",
+    "link": "https://example.com/past"
+  },
+  {
+    "id": 102,
+    "title": "소설가와 함께하는 겨울밤 독서 모임",
+    "author": "김연수",
+    "region": "서울",
+    "datetime": "2026-12-18 19:30",
+    "place": "최인아책방 선릉점",
+    "address": "서울 강남구 테헤란로 504 4층",
+    "fee": "20,000원 (음료 1잔 포함)",
+    "capacity": "35명",
+    "host": "최인아책방",
+    "status": "open",
+    "description": "신작 소설집 출간을 기념해 집필 뒷이야기와 독자 질의응답 시간을 갖습니다.",
+    "link": "https://example.com/102"
+  },
+  {
+    "id": 103,
+    "title": "바다 도시의 독립출판 북토크",
+    "author": "정세랑",
+    "region": "부산/울산/경남",
+    "datetime": "2026-12-22 15:00",
+    "place": "샵메이커즈",
+    "address": "부산 수영구 망미번영로 70",
+    "fee": "18,000원",
+    "capacity": "30명",
+    "host": "샵메이커즈",
+    "status": "open",
+    "description": "지역 출판과 창작의 일상에 대해 이야기를 나눕니다.",
+    "link": "https://example.com/103"
+  },
+  {
+    "id": 104,
+    "title": "연말 온라인 에세이 북토크",
+    "author": "황정은",
+    "region": "온라인",
+    "datetime": "2026-12-27 20:00",
+    "place": "온라인 (Zoom)",
+    "address": "",
+    "fee": "무료",
+    "capacity": "100명",
+    "host": "문학과지성사",
+    "status": "open",
+    "description": "온라인으로 진행되는 연말 특별 북토크입니다.",
+    "link": "https://example.com/104"
+  }
+]
