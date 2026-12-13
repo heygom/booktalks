@@ -47,9 +47,6 @@
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 24px 0 20px;
-      position: sticky;
-      top: 0;
-      z-index: 40;
     }
 
     .header-top {
@@ -783,26 +780,7 @@
       color: var(--text-sub);
       white-space: pre-line;
       line-height: 1.6;
-      margin-bottom: 18px;
-    }
-
-    .modal-cta {
-      display: block;
-      width: 100%;
-      text-align: center;
-      padding: 12px;
-      background: var(--primary);
-      color: #ffffff;
-      font-weight: 700;
-      border-radius: 10px;
-      text-decoration: none;
-      font-size: 15px;
-      border: none;
-      cursor: pointer;
-    }
-
-    .modal-cta:hover {
-      background: var(--primary-hover);
+      margin-bottom: 8px;
     }
 
     .modal-notice {
@@ -947,7 +925,6 @@
       </div>
       <div class="modal-info-list" id="modalInfoList"></div>
       <div class="modal-desc" id="modalDesc"></div>
-      <a href="#" target="_blank" rel="noopener noreferrer" class="modal-cta" id="modalLink">안내 페이지 바로가기</a>
       <p class="modal-notice">※ 기재된 정보는 실제와 다를 수 있으니 정확한 내용은 안내 페이지에서 확인해 주세요.</p>
     </div>
   </div>
@@ -1331,12 +1308,12 @@
 
       const cardsHtml = [];
       talks.forEach((item, idx) => {
-        if (idx === 2) {
+        if (idx === 4) {
           cardsHtml.push(createAdCardHtml());
         }
         cardsHtml.push(createTalkCardHtml(item));
       });
-      if (talks.length === 2) {
+      if (talks.length > 0 && talks.length <= 4) {
         cardsHtml.push(createAdCardHtml());
       }
 
@@ -1520,14 +1497,6 @@
         ${linkRowHtml}
       `;
       document.getElementById("modalDesc").textContent = item.description || "상세 안내가 등록되어 있지 않습니다.";
-
-      const linkEl = document.getElementById("modalLink");
-      if (safeLink) {
-        linkEl.href = safeLink;
-        linkEl.style.display = "block";
-      } else {
-        linkEl.style.display = "none";
-      }
 
       document.getElementById("detailModal").classList.add("show");
     }
