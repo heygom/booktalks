@@ -20,13 +20,13 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Fetch CSVs and generate yearly/monthly JSONs
+      - name: Fetch CSVs and generate deduplicated yearly/monthly JSONs
         run: |
           node - <<'EOF'
           const fs = require("fs");
           const path = require("path");
 
-          // 연도별 탭의 발행 CSV URL을 여기에 추가 (예: 2026 탭, 2027 탭...)
+          // 연도별 탭의 발행 CSV URL을 여기에 추가
           const CSV_URLS = [
             "https://docs.google.com/spreadsheets/d/e/2PACX-1vREydpcc4Kan6F4-Vwc7RFIs6ibF0H8idbYFQFUSj4Ink-hNop3k3EB3vGacTFzeGuiqdm8EtNlVgQg/pub?gid=1454354106&single=true&output=csv"
           ];
@@ -90,10 +90,17 @@ jobs:
             return { year, month, ym: `${year}-${month}` };
           }
 
+          function buildDedupeKey(title, datetime, place) {
+            const normTitle = String(title || "").replace(/\s+/g, " ").trim().toLowerCase();
+            const normDt = String(datetime || "").replace(/\s+/g, " ").trim().toLowerCase();
+            const normPlace = String(place || "").replace(/\s+/g, " ").trim().toLowerCase();
+            return `${normTitle}__${normDt}__${normPlace}`;
+          }
+
           (async () => {
-            // year -> ym -> items[]
             const grouped = new Map();
             const seenKeys = new Set();
+            let uniqueCount = 0;
 
             for (const baseUrl of CSV_URLS) {
               if (!baseUrl) continue;
@@ -119,22 +126,23 @@ jobs:
               const iDesc = idx(["소개", "설명", "내용", "description"]);
               const iLink = idx(["신청링크", "링크", "url", "link"]);
 
-              rows.slice(1).forEach((r, index) => {
+              for (const r of rows.slice(1)) {
                 const title = (r[iTitle] || "").trim();
-                if (!title || title === "제목 없음") return;
+                if (!title || title === "제목 없음") continue;
 
                 const datetime = (r[iDatetime] || "").trim();
                 const parsedYM = parseYM(datetime);
-                if (!parsedYM) return;
+                if (!parsedYM) continue;
+
+                const place = (r[iPlace] || "").trim();
+                const dedupKey = buildDedupeKey(title, datetime, place);
+                if (seenKeys.has(dedupKey)) continue;
+                seenKeys.add(dedupKey);
+                uniqueCount += 1;
 
                 const { year, ym } = parsedYM;
-                const place = (r[iPlace] || "").trim();
-                const dedupKey = `${title}__${datetime}__${place}`;
-                if (seenKeys.has(dedupKey)) return;
-                seenKeys.add(dedupKey);
-
                 const item = {
-                  id: `${ym}-${seenKeys.size}`,
+                  id: `${ym}-${uniqueCount}`,
                   title,
                   author: (r[iAuthor] || "").trim(),
                   region: (r[iRegion] || "기타").trim(),
@@ -151,7 +159,7 @@ jobs:
                 const monthMap = grouped.get(year);
                 if (!monthMap.has(ym)) monthMap.set(ym, []);
                 monthMap.get(ym).push(item);
-              });
+              }
             }
 
             fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -194,6 +202,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes in data/"
           else
-            git commit -m "chore: sync yearly/monthly booktalk JSON files"
+            git commit -m "chore: sync deduplicated yearly/monthly booktalk JSON files"
             git push
           fi
