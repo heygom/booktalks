@@ -17,6 +17,9 @@
       --primary-hover: #27272a;
       --accent: #2563eb;
       --accent-soft: #eff6ff;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --warn-border: #fcd34d;
       --radius: 12px;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
       --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
@@ -325,6 +328,17 @@
       border-radius: 6px;
       background: var(--accent-soft);
       color: var(--accent);
+    }
+
+    .badge-warn {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+      white-space: nowrap;
     }
 
     .card-date {
@@ -709,6 +723,10 @@
       display: flex;
     }
 
+    #linkConfirmModal {
+      z-index: 120;
+    }
+
     .modal-card {
       background: var(--surface);
       border-radius: 16px;
@@ -788,15 +806,70 @@
       word-break: break-all;
     }
 
-    .modal-link-text {
+    .modal-link-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .modal-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
       color: var(--accent);
       text-decoration: underline;
+      font-size: 14px;
       font-weight: 500;
+      text-align: left;
+      cursor: pointer;
       word-break: break-all;
     }
 
-    .modal-link-text:hover {
+    .modal-link-btn:hover {
       opacity: 0.8;
+    }
+
+    .link-check-box {
+      margin: 14px 0 18px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 13.5px;
+    }
+
+    .link-check-box.is-warn {
+      background: #fffbeb;
+      border-color: var(--warn-border);
+    }
+
+    .link-check-status {
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .link-check-box.is-warn .link-check-status {
+      color: var(--warn-text);
+    }
+
+    .link-check-url {
+      word-break: break-all;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .link-check-reasons {
+      padding-left: 18px;
+      color: var(--warn-text);
+      font-size: 12.5px;
+      line-height: 1.5;
     }
 
     .modal-address-wrap {
@@ -990,6 +1063,26 @@
     </div>
   </div>
 
+  <!-- External Link Safety Check Modal -->
+  <div class="modal-backdrop" id="linkConfirmModal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeLinkConfirmModal" aria-label="닫기">×</button>
+      <h2 class="modal-title">외부 링크 이동 확인</h2>
+      <p style="font-size: 13.5px; color: var(--text-sub);">
+        선택한 안내 페이지로 이동하기 전에 주소와 안전 검사 결과를 확인해 주세요.
+      </p>
+      <div class="link-check-box" id="linkCheckBox">
+        <div class="link-check-status" id="linkCheckStatus"></div>
+        <div class="link-check-url" id="linkCheckUrl"></div>
+        <ul class="link-check-reasons" id="linkCheckReasons" style="display: none;"></ul>
+      </div>
+      <div class="modal-footer-actions">
+        <button type="button" class="btn-detail" id="cancelLinkConfirmBtn">취소</button>
+        <button type="button" class="btn-link" id="proceedLinkConfirmBtn">새 창으로 이동</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Region Order Modal -->
   <div class="modal-backdrop" id="orderModal">
     <div class="modal-card">
@@ -1012,6 +1105,11 @@
       "대전/충청", "부산/울산/경남", "서울", "온라인", "제주"
     ].sort((a, b) => a.localeCompare(b, "ko"));
 
+    const SHORTENER_HOSTS = new Set([
+      "bit.ly", "tinyurl.com", "han.gl", "me2.do", "t.co", "vo.la",
+      "cutt.ly", "rb.gy", "is.gd", "ow.ly", "goo.gl", "kakaocorp.me"
+    ]);
+
     let manifestData = null;
     const loadedMonths = new Set();
     let allTalks = [];
@@ -1026,6 +1124,7 @@
     let customRegionOrder = loadCustomRegionOrder();
     let tempOrderList = [];
     const dayEventsByKey = {};
+    let pendingSafeUrl = "";
 
     function loadCustomRegionOrder() {
       try {
@@ -1068,6 +1167,74 @@
       const trimmed = String(urlStr).trim();
       if (/^https?:\/\//i.test(trimmed)) return trimmed;
       return "";
+    }
+
+    function analyzeLinkSafety(urlStr) {
+      const safeUrl = sanitizeUrl(urlStr);
+      if (!safeUrl) {
+        return { valid: false, isSuspicious: true, reasons: ["유효한 http/https 주소가 아닙니다."] };
+      }
+
+      const reasons = [];
+      try {
+        const parsed = new URL(safeUrl);
+        const host = parsed.hostname.toLowerCase();
+
+        if (parsed.protocol !== "https:") {
+          reasons.push("암호화되지 않은 http:// 주소입니다.");
+        }
+        if (/^(\d{1,3}\.){3}\d{1,3}$/.test(host) || host.includes(":")) {
+          reasons.push("도메인 이름 대신 숫자(IP) 주소를 직접 사용하고 있습니다.");
+        }
+        if (SHORTENER_HOSTS.has(host)) {
+          reasons.push("실제 목적지 주소를 가리는 단축 URL 서비스입니다.");
+        }
+        if (host.includes("xn--")) {
+          reasons.push("특수문자(퓨니코드)가 포함된 도메인입니다.");
+        }
+        if (parsed.username || parsed.password || safeUrl.includes("@")) {
+          reasons.push("주소 내에 '@' 기호가 포함되어 실제 접속 대상이 다를 수 있습니다.");
+        }
+        if (parsed.port && !["80", "443"].includes(parsed.port)) {
+          reasons.push(`일반적이지 않은 포트(${parsed.port})가 지정되어 있습니다.`);
+        }
+      } catch (e) {
+        reasons.push("URL 형식을 해석할 수 없습니다.");
+      }
+
+      return {
+        valid: true,
+        isSuspicious: reasons.length > 0,
+        reasons
+      };
+    }
+
+    function openLinkConfirmModal(rawUrl) {
+      const safeUrl = sanitizeUrl(rawUrl);
+      if (!safeUrl) return;
+      const check = analyzeLinkSafety(safeUrl);
+      pendingSafeUrl = safeUrl;
+
+      const boxEl = document.getElementById("linkCheckBox");
+      const statusEl = document.getElementById("linkCheckStatus");
+      const urlEl = document.getElementById("linkCheckUrl");
+      const reasonsEl = document.getElementById("linkCheckReasons");
+
+      urlEl.textContent = safeUrl;
+
+      if (check.isSuspicious) {
+        boxEl.classList.add("is-warn");
+        statusEl.textContent = "주의 필요 — 아래 항목을 확인해 주세요";
+        reasonsEl.innerHTML = check.reasons.map(r => `<li>${escapeHtml(r)}</li>`).join("");
+        reasonsEl.style.display = "block";
+      } else {
+        boxEl.classList.remove("is-warn");
+        statusEl.textContent = "기본 URL 형식 검사 통과 (외부 사이트로 이동합니다)";
+        reasonsEl.innerHTML = "";
+        reasonsEl.style.display = "none";
+      }
+
+      document.getElementById("linkConfirmModal").classList.add("show");
     }
 
     function sanitizeImageUrl(urlStr) {
@@ -1568,11 +1735,13 @@
             : "");
 
       const safeLink = sanitizeUrl(item.link);
+      const linkSafety = safeLink ? analyzeLinkSafety(safeLink) : null;
       const linkRowHtml = safeLink
         ? `<div class="modal-info-row">
              <span class="modal-info-label">링크</span>
-             <div class="modal-info-value">
-               <a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" class="modal-link-text">${escapeHtml(safeLink)}</a>
+             <div class="modal-info-value modal-link-wrap">
+               <button type="button" class="modal-link-btn" data-safe-url="${escapeHtml(safeLink)}">${escapeHtml(safeLink)}</button>
+               ${linkSafety && linkSafety.isSuspicious ? `<span class="badge-warn">주의 링크</span>` : ""}
              </div>
            </div>`
         : "";
@@ -1741,6 +1910,24 @@
         if (e.target === detailModal) detailModal.classList.remove("show");
       });
 
+      const linkConfirmModal = document.getElementById("linkConfirmModal");
+      const closeLinkConfirm = () => {
+        pendingSafeUrl = "";
+        linkConfirmModal.classList.remove("show");
+      };
+      document.getElementById("closeLinkConfirmModal").addEventListener("click", closeLinkConfirm);
+      document.getElementById("cancelLinkConfirmBtn").addEventListener("click", closeLinkConfirm);
+      linkConfirmModal.addEventListener("click", e => {
+        if (e.target === linkConfirmModal) closeLinkConfirm();
+      });
+      document.getElementById("proceedLinkConfirmBtn").addEventListener("click", () => {
+        const verifiedUrl = sanitizeUrl(pendingSafeUrl);
+        closeLinkConfirm();
+        if (verifiedUrl) {
+          window.open(verifiedUrl, "_blank", "noopener,noreferrer");
+        }
+      });
+
       const orderModal = document.getElementById("orderModal");
       document.getElementById("openOrderModalBtn").addEventListener("click", () => {
         tempOrderList = getOrderedRegions();
@@ -1766,6 +1953,13 @@
       });
 
       document.addEventListener("click", (e) => {
+        const linkBtn = e.target.closest(".modal-link-btn");
+        if (linkBtn) {
+          const targetUrl = linkBtn.getAttribute("data-safe-url");
+          openLinkConfirmModal(targetUrl);
+          return;
+        }
+
         const calCell = e.target.closest(".cal-cell.has-events");
         if (calCell) {
           const key = calCell.getAttribute("data-date-key");
