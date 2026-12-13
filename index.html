@@ -84,24 +84,6 @@
       margin-top: 2px;
     }
 
-    .btn-report {
-      border: 1px solid var(--primary);
-      background: var(--primary);
-      color: #ffffff;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .btn-report:hover {
-      background: var(--primary-hover);
-    }
-
     /* Controls Bar */
     .controls-bar {
       display: flex;
@@ -476,7 +458,8 @@
 
     .calendar-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      width: 100%;
       border-top: 1px solid var(--border);
       border-left: 1px solid var(--border);
     }
@@ -490,6 +473,8 @@
       background: var(--surface-muted);
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
+      min-width: 0;
+      overflow: hidden;
     }
 
     .cal-day-name:first-child { color: #dc2626; }
@@ -497,6 +482,7 @@
 
     .cal-cell {
       min-height: 112px;
+      min-width: 0;
       padding: 6px;
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
@@ -504,6 +490,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      overflow: hidden;
     }
 
     .cal-cell.other-month {
@@ -539,6 +526,8 @@
       background: var(--accent-soft);
       color: var(--accent);
       font-weight: 600;
+      min-width: 0;
+      max-width: 100%;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -705,6 +694,22 @@
       line-height: 1.35;
     }
 
+    .modal-image-wrap {
+      margin-bottom: 16px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+    }
+
+    .modal-image-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+    }
+
     .modal-info-list {
       display: flex;
       flex-direction: column;
@@ -808,26 +813,6 @@
       line-height: 1.45;
     }
 
-    /* Report Modal Template Box */
-    .report-template-box {
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      font-size: 13px;
-      color: var(--text-main);
-      white-space: pre-line;
-      line-height: 1.6;
-      margin: 14px 0 16px;
-      font-family: inherit;
-    }
-
-    .report-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
     /* Region Order Modal */
     .order-list {
       display: flex;
@@ -902,7 +887,6 @@
           <h1 id="siteTitleBtn" title="클릭하여 새로고침">전국 북토크 캘린더</h1>
           <p>전국의 독립서점, 도서관, 출판사가 여는 저자와의 만남 일정</p>
         </div>
-        <button type="button" class="btn-report" id="openReportModalBtn">+ 일정 제보하기</button>
       </div>
 
       <div class="controls-bar">
@@ -958,35 +942,13 @@
       <button type="button" class="modal-close" id="closeDetailModal" aria-label="닫기">×</button>
       <div class="badges" id="modalBadges"></div>
       <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-image-wrap" id="modalImageWrap" style="display: none;">
+        <img id="modalImage" src="" alt="북토크 안내 이미지" />
+      </div>
       <div class="modal-info-list" id="modalInfoList"></div>
       <div class="modal-desc" id="modalDesc"></div>
       <a href="#" target="_blank" rel="noopener noreferrer" class="modal-cta" id="modalLink">안내 페이지 바로가기</a>
-      <p class="modal-notice">※ 기재된 정보는 실제와 다를 수 있으니, 정확한 내용은 안내 페이지에서 확인해 주세요.</p>
-    </div>
-  </div>
-
-  <!-- Report Modal -->
-  <div class="modal-backdrop" id="reportModal">
-    <div class="modal-card">
-      <button type="button" class="modal-close" id="closeReportModal" aria-label="닫기">×</button>
-      <h2 class="modal-title">북토크 일정 제보하기</h2>
-      <p style="font-size: 13.5px; color: var(--text-sub); line-height: 1.55;">
-        캘린더에 등록하고 싶은 북토크·저자 강연 일정이 있다면 아래 양식을 복사해 제보해 주세요. 확인 후 순차적으로 반영하겠습니다.
-      </p>
-      <div class="report-template-box" id="reportTemplateText">[북토크 일정 제보]
-- 행사명:
-- 작가/출연:
-- 일시(날짜 및 시간):
-- 지역(예: 서울, 경기/인천, 부산/울산/경남 등):
-- 장소명 및 주소:
-- 참가비:
-- 안내 페이지 링크(URL):
-- 기타 소개:</div>
-      <div class="report-actions">
-        <button type="button" class="modal-cta" id="copyReportTemplateBtn">제보 양식 복사하기</button>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-detail" id="reportFormLink" style="display: none; text-align: center; padding: 11px;">제보 폼 바로가기</a>
-        <a href="#" class="btn-detail" id="reportEmailLink" style="display: none; text-align: center; padding: 11px;">이메일로 제보하기</a>
-      </div>
+      <p class="modal-notice">※ 기재된 정보는 실제와 다를 수 있으니 정확한 내용은 안내 페이지에서 확인해 주세요.</p>
     </div>
   </div>
 
@@ -1007,8 +969,6 @@
   <script>
     const MANIFEST_URL = "./data/manifest.json";
     const REGION_ORDER_STORAGE_KEY = "booktalk_region_custom_order_v1";
-    const REPORT_FORM_URL = ""; // 필요 시 구글 폼 URL 입력
-    const REPORT_EMAIL = "";    // 필요 시 제보 수신 이메일 입력
 
     let manifestData = null;
     const loadedMonths = new Set();
@@ -1064,6 +1024,13 @@
       if (!urlStr) return "";
       const trimmed = String(urlStr).trim();
       if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return "";
+    }
+
+    function sanitizeImageUrl(urlStr) {
+      if (!urlStr) return "";
+      const trimmed = String(urlStr).trim();
+      if (/^(https?:\/\/|\.\/|\/)/i.test(trimmed)) return trimmed;
       return "";
     }
 
@@ -1182,13 +1149,13 @@
             title: item.title || "제목 없음",
             author: item.author || "",
             region: item.region || "기타",
+            datetime: item.datetime || item.date || "",
             place: item.place || "",
             address: item.address || "",
-            host: item.host || "",
-            datetime: item.datetime || item.date || "",
             fee: item.fee || "무료",
-            link: item.link || "",
-            description: item.description || ""
+            image: item.image || "",
+            description: item.description || "",
+            link: item.link || ""
           };
           if (!existingIds.has(normalized.id)) {
             existingIds.add(normalized.id);
@@ -1494,6 +1461,18 @@
       `;
       document.getElementById("modalTitle").textContent = item.title;
 
+      const imageWrapEl = document.getElementById("modalImageWrap");
+      const imageEl = document.getElementById("modalImage");
+      const safeImg = sanitizeImageUrl(item.image);
+      if (safeImg) {
+        imageEl.src = safeImg;
+        imageEl.alt = `${item.title} 안내 이미지`;
+        imageWrapEl.style.display = "block";
+      } else {
+        imageEl.removeAttribute("src");
+        imageWrapEl.style.display = "none";
+      }
+
       const isOnline =
         String(item.region).includes("온라인") ||
         String(item.place).toLowerCase().includes("online") ||
@@ -1591,44 +1570,10 @@
         });
       }
 
-      // Report Modal setup
-      const reportModal = document.getElementById("reportModal");
-      const reportFormLink = document.getElementById("reportFormLink");
-      const reportEmailLink = document.getElementById("reportEmailLink");
-      const copyReportTemplateBtn = document.getElementById("copyReportTemplateBtn");
-
-      if (REPORT_FORM_URL) {
-        reportFormLink.href = REPORT_FORM_URL;
-        reportFormLink.style.display = "block";
-      }
-      if (REPORT_EMAIL) {
-        const subject = encodeURIComponent("[전국 북토크 캘린더] 일정 제보");
-        const body = encodeURIComponent(document.getElementById("reportTemplateText").textContent);
-        reportEmailLink.href = `mailto:${REPORT_EMAIL}?subject=${subject}&body=${body}`;
-        reportEmailLink.style.display = "block";
-      }
-
-      document.getElementById("openReportModalBtn").addEventListener("click", () => {
-        copyReportTemplateBtn.textContent = "제보 양식 복사하기";
-        reportModal.classList.add("show");
-      });
-      document.getElementById("closeReportModal").addEventListener("click", () => {
-        reportModal.classList.remove("show");
-      });
-      reportModal.addEventListener("click", e => {
-        if (e.target === reportModal) reportModal.classList.remove("show");
-      });
-      copyReportTemplateBtn.addEventListener("click", async () => {
-        const text = document.getElementById("reportTemplateText").textContent;
-        try {
-          await navigator.clipboard.writeText(text);
-          copyReportTemplateBtn.textContent = "복사되었습니다!";
-          setTimeout(() => {
-            copyReportTemplateBtn.textContent = "제보 양식 복사하기";
-          }, 2000);
-        } catch (err) {
-          alert("클립보드 복사에 실패했습니다. 위 양식을 직접 선택해 복사해 주세요.");
-        }
+      const modalImageEl = document.getElementById("modalImage");
+      const modalImageWrapEl = document.getElementById("modalImageWrap");
+      modalImageEl.addEventListener("error", () => {
+        modalImageWrapEl.style.display = "none";
       });
 
       const searchInput = document.getElementById("searchInput");
