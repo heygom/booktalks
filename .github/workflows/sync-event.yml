@@ -1,0 +1,199 @@
+name: Sync Booktalk Monthly JSON
+
+on:
+  schedule:
+    - cron: "0 * * * *"   # 매시간 정각 실행 (UTC 기준)
+  workflow_dispatch:      # GitHub Actions 탭에서 수동 실행 가능
+
+permissions:
+  contents: write
+
+jobs:
+  build-monthly-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch CSVs and generate yearly/monthly JSONs
+        run: |
+          node - <<'EOF'
+          const fs = require("fs");
+          const path = require("path");
+
+          // 연도별 탭의 발행 CSV URL을 여기에 추가 (예: 2026 탭, 2027 탭...)
+          const CSV_URLS = [
+            "https://docs.google.com/spreadsheets/d/e/2PACX-1vREydpcc4Kan6F4-Vwc7RFIs6ibF0H8idbYFQFUSj4Ink-hNop3k3EB3vGacTFzeGuiqdm8EtNlVgQg/pub?gid=1454354106&single=true&output=csv"
+          ];
+
+          const DATA_DIR = path.join(process.cwd(), "data");
+
+          function parseCSV(text) {
+            const rows = [];
+            let row = [];
+            let current = "";
+            let inQuotes = false;
+
+            for (let i = 0; i < text.length; i++) {
+              const char = text[i];
+              const next = text[i + 1];
+              if (inQuotes) {
+                if (char === '"' && next === '"') {
+                  current += '"';
+                  i++;
+                } else if (char === '"') {
+                  inQuotes = false;
+                } else {
+                  current += char;
+                }
+              } else {
+                if (char === '"') {
+                  inQuotes = true;
+                } else if (char === ",") {
+                  row.push(current.trim());
+                  current = "";
+                } else if (char === "\r" && next === "\n") {
+                  row.push(current.trim());
+                  rows.push(row);
+                  row = [];
+                  current = "";
+                  i++;
+                } else if (char === "\n" || char === "\r") {
+                  row.push(current.trim());
+                  rows.push(row);
+                  row = [];
+                  current = "";
+                } else {
+                  current += char;
+                }
+              }
+            }
+            if (current.length > 0 || row.length > 0) {
+              row.push(current.trim());
+              rows.push(row);
+            }
+            return rows.filter(r => r.some(cell => cell !== ""));
+          }
+
+          function parseYM(dtStr) {
+            if (!dtStr) return null;
+            const norm = String(dtStr).replace(/\./g, "-").replace(/\//g, "-").trim();
+            const m = norm.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+            if (!m) return null;
+            const year = m[1];
+            const month = String(Number(m[2])).padStart(2, "0");
+            return { year, month, ym: `${year}-${month}` };
+          }
+
+          (async () => {
+            // year -> ym -> items[]
+            const grouped = new Map();
+            const seenKeys = new Set();
+
+            for (const baseUrl of CSV_URLS) {
+              if (!baseUrl) continue;
+              const sep = baseUrl.includes("?") ? "&" : "?";
+              const res = await fetch(`${baseUrl}${sep}_t=${Date.now()}`);
+              if (!res.ok) throw new Error(`Failed to fetch CSV (${baseUrl}): ${res.status}`);
+
+              const csvText = await res.text();
+              const rows = parseCSV(csvText);
+              if (rows.length < 2) continue;
+
+              const headers = rows[0].map(h => h.replace(/^\uFEFF/, "").trim());
+              const idx = (names) => headers.findIndex(h => names.includes(h));
+
+              const iTitle = idx(["제목", "title"]);
+              const iAuthor = idx(["저자", "진행자", "author"]);
+              const iRegion = idx(["지역", "region"]);
+              const iDatetime = idx(["일시", "날짜", "datetime", "date"]);
+              const iPlace = idx(["장소", "서점", "place"]);
+              const iAddress = idx(["주소", "도로명주소", "address"]);
+              const iFee = idx(["참가비", "비용", "fee"]);
+              const iImage = idx(["이미지", "image"]);
+              const iDesc = idx(["소개", "설명", "내용", "description"]);
+              const iLink = idx(["신청링크", "링크", "url", "link"]);
+
+              rows.slice(1).forEach((r, index) => {
+                const title = (r[iTitle] || "").trim();
+                if (!title || title === "제목 없음") return;
+
+                const datetime = (r[iDatetime] || "").trim();
+                const parsedYM = parseYM(datetime);
+                if (!parsedYM) return;
+
+                const { year, ym } = parsedYM;
+                const place = (r[iPlace] || "").trim();
+                const dedupKey = `${title}__${datetime}__${place}`;
+                if (seenKeys.has(dedupKey)) return;
+                seenKeys.add(dedupKey);
+
+                const item = {
+                  id: `${ym}-${seenKeys.size}`,
+                  title,
+                  author: (r[iAuthor] || "").trim(),
+                  region: (r[iRegion] || "기타").trim(),
+                  datetime,
+                  place,
+                  address: (r[iAddress] || "").trim(),
+                  fee: (r[iFee] || "무료").trim(),
+                  image: (r[iImage] || "").trim(),
+                  description: (r[iDesc] || "").trim(),
+                  link: (r[iLink] || "").trim()
+                };
+
+                if (!grouped.has(year)) grouped.set(year, new Map());
+                const monthMap = grouped.get(year);
+                if (!monthMap.has(ym)) monthMap.set(ym, []);
+                monthMap.get(ym).push(item);
+              });
+            }
+
+            fs.mkdirSync(DATA_DIR, { recursive: true });
+
+            const yearsObj = {};
+            const sortedYears = Array.from(grouped.keys()).sort();
+
+            for (const year of sortedYears) {
+              const yearDir = path.join(DATA_DIR, year);
+              fs.mkdirSync(yearDir, { recursive: true });
+
+              const monthMap = grouped.get(year);
+              const sortedYMs = Array.from(monthMap.keys()).sort();
+              yearsObj[year] = { months: sortedYMs };
+
+              for (const ym of sortedYMs) {
+                const items = monthMap.get(ym);
+                const filePath = path.join(yearDir, `event-${ym}.json`);
+                fs.writeFileSync(filePath, JSON.stringify(items, null, 2) + "\n", "utf8");
+              }
+            }
+
+            const manifest = {
+              updatedAt: new Date().toISOString(),
+              years: yearsObj
+            };
+            fs.writeFileSync(
+              path.join(DATA_DIR, "manifest.json"),
+              JSON.stringify(manifest, null, 2) + "\n",
+              "utf8"
+            );
+          })();
+          EOF
+
+      - name: Commit and push updated JSON files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "No changes in data/"
+          else
+            git commit -m "chore: sync yearly/monthly booktalk JSON files"
+            git push
+          fi
