@@ -1,84 +1,6 @@
 [
   {
     "id": "2026-12-1",
-    "title": "서강대 사학과×디지털역사연구소 제5회 전문가 초청 콜로키움 – 이소림(So-Rim Lee) 저자와의 북토크",
-    "author": "이소림(So-Rim Lee)",
-    "region": "서울",
-    "datetime": "2026-12-15 10:0",
-    "place": "서강대학교",
-    "address": "서울 마포구",
-    "fee": "무료",
-    "image": "https://history.sogang.ac.kr/CrossEditor/binary/images/000049/북토크_포스터_최종(줌추가).png",
-    "description": "서강대 사학과×디지털역사연구소 제5회 전문가 초청 콜로키움 북토크입니다.",
-    "link": "https://history.sogang.ac.kr/history/7503/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGaGlzdG9yeSUyRjI0ODAlMkY0MjYzNzQlMkZhcnRjbFZpZXcuZG8lM0Y%3D"
-  },
-  {
-    "id": "2026-12-2",
-    "title": "[모두작은도서관] 그림책 작가와의 만남 – 김단짝 작가(도넛 베이킹 활동 연계)",
-    "author": "김단짝",
-    "region": "부산/울산/경남",
-    "datetime": "2026-12-19 10:0",
-    "place": "모두작은도서관",
-    "address": "부산 영도구",
-    "fee": "무료",
-    "image": "https://www.yeongdo.go.kr/board/image.do?gcode=1136&name=김단짝+작가와의+만남%28인스타그램%29.jpg",
-    "description": "진행 시간: 오전 10시 ~ 오후 12시 (도넛 베이킹 활동 연계)",
-    "link": ""
-  },
-  {
-    "id": "2026-12-3",
-    "title": "《하늘 마을 택배》 시리즈 김경미 작가 북토크 & 크리스마스 선물",
-    "author": "김경미",
-    "region": "서울",
-    "datetime": "2026-12-19 14:0",
-    "place": "YES24 강서NC점",
-    "address": "서울 강서구",
-    "fee": "무료",
-    "image": "",
-    "description": "《하늘 마을 택배》 시리즈 김경미 작가 북토크 및 크리스마스 선물 이벤트입니다.",
-    "link": "https://event.yes24.com/class?eventNo=278214"
-  },
-  {
-    "id": "2026-12-4",
-    "title": "조오 작가와의 만남 – 신간 그림책 《작은 집》 북토크",
-    "author": "조오",
-    "region": "기타",
-    "datetime": "2026-12-21",
-    "place": "작은도서관 웃는책",
-    "address": "",
-    "fee": "무료",
-    "image": "",
-    "description": "신간 그림책 《작은 집》 출간 기념 조오 작가와의 만남입니다.",
-    "link": "https://hrbook.co.kr/joo-little-house-booktalk-2026/"
-  },
-  {
-    "id": "2026-12-5",
-    "title": "레디투스타트 북토크 「월간 나답게 토킹」 12월호",
-    "author": "",
-    "region": "서울",
-    "datetime": "2026-12-22 19:0",
-    "place": "마루180",
-    "address": "서울 강남구 역삼역 인근",
-    "fee": "무료",
-    "image": "https://www.yugacrewapp.com/images/cms/maru180_book_talk_calculated_adventure_2026_12_cover_1600x900_991bd3d933.jpg?w=1080&h=608&q=80",
-    "description": "진행 시간: 오후 7시 ~ 오후 8시 30분",
-    "link": "https://www.yugacrew.com/news/readytostart-booktalk"
-  },
-  {
-    "id": "2026-12-6",
-    "title": "《세계에 속한다는 것》 출간 기념 북토크",
-    "author": "",
-    "region": "기타",
-    "datetime": "2026-12-26 15:0",
-    "place": "문화정치연구소 안내 페이지 참조",
-    "address": "",
-    "fee": "무료",
-    "image": "https://static.wixstatic.com/media/ff6734_2dcb46bc5a244bb19948bff32165f4b0~mv2.png/v1/fill/w_1020,h_1274,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/ff6734_2dcb46bc5a244bb19948bff32165f4b0~mv2.png",
-    "description": "《세계에 속한다는 것》 출간 기념 북토크입니다.",
-    "link": "https://www.culturalpolitics.kr/post/세계에-속한다는-것-북토크-개최"
-  },
-  {
-    "id": "2026-12-7",
     "title": "교보문고 보라토크(VORA) – 《AI는 여성인 당신을 사랑하지 않아요》",
     "author": "반휘은",
     "region": "서울",
@@ -91,11 +13,11 @@
     "link": "https://event.kyobobook.co.kr/detail/250361"
   },
   {
-    "id": "2026-12-8",
+    "id": "2026-12-2",
     "title": "서강대 사학과×디지털역사연구소 제5회 전문가 초청 콜로키움",
     "author": "이소림(So-Rim Lee)",
     "region": "서울",
-    "datetime": "2026-12-15 10:0",
+    "datetime": "2026-12-15 10:00",
     "place": "서강대학교",
     "address": "서울특별시 마포구 백범로 35",
     "fee": "무료",
@@ -104,11 +26,11 @@
     "link": "https://history.sogang.ac.kr/bbs/history/2480/426374/artclView.do?layout=unknown"
   },
   {
-    "id": "2026-12-9",
+    "id": "2026-12-3",
     "title": "서품 40주년 기념 김하종 신부 북토크",
     "author": "김하종",
     "region": "서울",
-    "datetime": "2026-12-16 19:0",
+    "datetime": "2026-12-16 19:00",
     "place": "명동대성당 꼬스트홀",
     "address": "서울특별시 중구 명동길 74",
     "fee": "무료",
@@ -117,11 +39,11 @@
     "link": "https://www.catholicnews.co.kr/news/articleView.html?idxno=35632"
   },
   {
-    "id": "2026-12-10",
+    "id": "2026-12-4",
     "title": "《채용 트렌드 2027》 저자 북토크",
     "author": "윤영돈",
     "region": "서울",
-    "datetime": "2026-12-16 19:0",
+    "datetime": "2026-12-16 19:00",
     "place": "예스24 목동점",
     "address": "서울특별시 양천구 목동서로 159-1",
     "fee": "무료",
@@ -130,11 +52,11 @@
     "link": "http://www.careercoach.or.kr/bbs/board.php?bo_table=notice&wr_id=280"
   },
   {
-    "id": "2026-12-11",
+    "id": "2026-12-5",
     "title": "[서울도서관] 12월 작가힙톡(Hip-Talk) – 《극한 생존 시대를 사는 마음의 기술, 의젓함》",
     "author": "김지수",
     "region": "서울",
-    "datetime": "2026-12-18 19:0",
+    "datetime": "2026-12-18 19:00",
     "place": "서울도서관 생각마루",
     "address": "서울특별시 중구 세종대로 110",
     "fee": "무료",
@@ -143,11 +65,11 @@
     "link": "https://lib.seoul.go.kr/lecture/applyDetail/7641"
   },
   {
-    "id": "2026-12-12",
+    "id": "2026-12-6",
     "title": "[모두작은도서관] 그림책 작가와의 만남",
     "author": "김단짝",
     "region": "부산/울산/경남",
-    "datetime": "2026-12-19 10:0",
+    "datetime": "2026-12-19 10:00",
     "place": "모두작은도서관",
     "address": "부산광역시 영도구",
     "fee": "무료",
@@ -156,11 +78,11 @@
     "link": "https://www.yeongdo.go.kr/01354.web?gcode=1136&idx=335026&amode=view"
   },
   {
-    "id": "2026-12-13",
+    "id": "2026-12-7",
     "title": "《하늘 마을 택배》 시리즈 북토크 & 크리스마스 선물",
     "author": "김경미",
     "region": "서울",
-    "datetime": "2026-12-19 14:0",
+    "datetime": "2026-12-19 14:00",
     "place": "YES24 강서NC점",
     "address": "서울특별시 강서구 강서로 56길 17",
     "fee": "무료",
@@ -169,11 +91,11 @@
     "link": "https://event.yes24.com/class?eventNo=278214"
   },
   {
-    "id": "2026-12-14",
+    "id": "2026-12-8",
     "title": "고양시 2026 독서동아리 축제 – 김애란 작가 북토크",
     "author": "김애란",
     "region": "경기/인천",
-    "datetime": "2026-12-19 0:0",
+    "datetime": "2026-12-19 00:00",
     "place": "고양시립 화정도서관",
     "address": "경기도 고양시 덕양구 화정로 92",
     "fee": "무료",
@@ -182,11 +104,11 @@
     "link": "https://www.kmaeil.com/news/articleView.html?idxno=661615"
   },
   {
-    "id": "2026-12-15",
+    "id": "2026-12-9",
     "title": "과학교양 진로 북토크: 과학 공학과 애니메이션을 연결하다",
     "author": "",
     "region": "서울",
-    "datetime": "2026-12-20 0:0",
+    "datetime": "2026-12-20 00:00",
     "place": "서울시립과학관",
     "address": "서울특별시 노원구 한글비석로 160",
     "fee": "무료",
@@ -195,11 +117,11 @@
     "link": "https://science.seoul.go.kr/"
   },
   {
-    "id": "2026-12-16",
+    "id": "2026-12-10",
     "title": "조오 작가와의 만남 – 신간 그림책 《작은 집》 북토크",
     "author": "조오",
     "region": "광주/전라",
-    "datetime": "2026-12-21 0:0",
+    "datetime": "2026-12-21 00:00",
     "place": "작은도서관 웃는책",
     "address": "전라북도 완주군 삼례읍",
     "fee": "무료",
@@ -208,11 +130,24 @@
     "link": "https://hrbook.co.kr/joo-little-house-booktalk-2026/"
   },
   {
-    "id": "2026-12-17",
+    "id": "2026-12-11",
+    "title": "레디투스타트 북토크 「월간 나답게 토킹」 12월호",
+    "author": "",
+    "region": "서울",
+    "datetime": "2026-12-22 19:00",
+    "place": "마루180",
+    "address": "서울특별시 강남구 역삼로 180",
+    "fee": "무료",
+    "image": "",
+    "description": "레디투스타트 월간 북토크 프로그램 12월호",
+    "link": "https://www.yugacrew.com/news/readytostart-booktalk"
+  },
+  {
+    "id": "2026-12-12",
     "title": "강남치매안심센터 송년예술행사 – '인생그린 그림책' 작가 북 토크쇼",
     "author": "",
     "region": "서울",
-    "datetime": "2026-12-24 14:0",
+    "datetime": "2026-12-24 14:00",
     "place": "강남구청 본관 1층 로비",
     "address": "서울특별시 강남구 학동로 426",
     "fee": "무료",
@@ -221,11 +156,11 @@
     "link": "https://www.gangnam.go.kr/board/B_000031/1075692/view.do?mid=ID01_0313"
   },
   {
-    "id": "2026-12-18",
+    "id": "2026-12-13",
     "title": "《세계에 속한다는 것》 출간 기념 북토크",
     "author": "",
     "region": "서울",
-    "datetime": "2026-12-26 15:0",
+    "datetime": "2026-12-26 15:00",
     "place": "문화정치연구소 (공지 참조)",
     "address": "",
     "fee": "무료",
@@ -234,11 +169,11 @@
     "link": "https://www.culturalpolitics.kr/post/%EC%84%B8%EA%B3%84%EC%97%90-%EC%86%8D%ED%95%9C%EB%8B%A4%EB%8A%94-%EA%B2%83-%EB%B6%81%ED%86%A0%ED%81%AC-%EA%B0%9C%EC%B5%9C"
   },
   {
-    "id": "2026-12-19",
+    "id": "2026-12-14",
     "title": "《10대가 10대에게》 저자 북토크",
     "author": "최규담(타라시스)",
     "region": "서울",
-    "datetime": "2026-12-27 14:0",
+    "datetime": "2026-12-27 14:00",
     "place": "YES24 강서NC점 신간서점",
     "address": "서울특별시 강서구 강서로 56길 17",
     "fee": "유료(클래스24 티켓)",
@@ -247,16 +182,29 @@
     "link": "https://www.yes24.com/Mall/Main/Culture/001?CategoryNumber=017"
   },
   {
-    "id": "2026-12-20",
+    "id": "2026-12-15",
     "title": "모두가 꿈꾸던 여행 북토크: 오작가의 여행사전",
     "author": "오작가",
     "region": "대전/충청",
-    "datetime": "2026-12-30 14:0",
+    "datetime": "2026-12-30 14:00",
     "place": "천안시립쌍용도서관",
     "address": "충청남도 천안시 서북구 월봉로 146",
     "fee": "무료",
     "image": "",
     "description": "12월 문화가 있는 날 기념 여행 북토크",
     "link": "https://www.cheonan.go.kr/lib.do"
+  },
+  {
+    "id": "2026-12-16",
+    "title": "[춘천시립도서관] 12월 문화가 있는 날 – 윤정은 작가 북토크",
+    "author": "윤정은",
+    "region": "강원",
+    "datetime": "2026-12-30 14:00",
+    "place": "춘천시립도서관 시청각실",
+    "address": "강원특별자치도 춘천시 우석로 100",
+    "fee": "무료",
+    "image": "",
+    "description": "12월 문화가 있는 날 기념 윤정은 작가 초청 북토크",
+    "link": "https://library.chuncheon.go.kr"
   }
 ]
