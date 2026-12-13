@@ -981,10 +981,10 @@
       <button type="button" class="modal-close" id="closeDetailModal" aria-label="닫기">×</button>
       <div class="badges" id="modalBadges"></div>
       <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-info-list" id="modalInfoList"></div>
       <div class="modal-image-wrap" id="modalImageWrap" style="display: none;">
         <img id="modalImage" src="" alt="북토크 안내 이미지" />
       </div>
-      <div class="modal-info-list" id="modalInfoList"></div>
       <div class="modal-desc" id="modalDesc"></div>
       <p class="modal-notice">※ 기재된 정보는 실제와 다를 수 있으니 정확한 내용은 안내 페이지에서 확인해 주세요.</p>
     </div>
@@ -1453,7 +1453,6 @@
         });
       });
 
-      // Desktop 7-column calendar grid (총 건수 표시 + 날짜 클릭 시 목록 모달)
       for (let i = firstDay - 1; i >= 0; i--) {
         const dateNum = prevLastDate - i;
         html += `<div class="cal-cell other-month"><div class="cal-date-num">${dateNum}</div></div>`;
@@ -1486,7 +1485,6 @@
 
       gridEl.innerHTML = html;
 
-      // Mobile date-grouped agenda list
       const daysWithEvents = [];
       for (let day = 1; day <= lastDate; day++) {
         const key = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
@@ -1541,18 +1539,6 @@
       `;
       document.getElementById("modalTitle").textContent = item.title;
 
-      const imageWrapEl = document.getElementById("modalImageWrap");
-      const imageEl = document.getElementById("modalImage");
-      const safeImg = sanitizeImageUrl(item.image);
-      if (safeImg) {
-        imageEl.src = safeImg;
-        imageEl.alt = `${item.title} 안내 이미지`;
-        imageWrapEl.style.display = "block";
-      } else {
-        imageEl.removeAttribute("src");
-        imageWrapEl.style.display = "none";
-      }
-
       const isOnline =
         String(item.region).includes("온라인") ||
         String(item.place).toLowerCase().includes("online") ||
@@ -1591,7 +1577,8 @@
            </div>`
         : "";
 
-      document.getElementById("modalInfoList").innerHTML = `
+      const infoListEl = document.getElementById("modalInfoList");
+      infoListEl.innerHTML = `
         <div class="modal-info-row"><span class="modal-info-label">일시</span><span class="modal-info-value">${escapeHtml(formatDisplayDate(item.datetime))}</span></div>
         ${item.author ? `<div class="modal-info-row"><span class="modal-info-label">작가/출연</span><span class="modal-info-value">${escapeHtml(item.author)}</span></div>` : ""}
         ${item.place ? `<div class="modal-info-row"><span class="modal-info-label">장소</span><span class="modal-info-value">${escapeHtml(item.place)}</span></div>` : ""}
@@ -1599,7 +1586,25 @@
         <div class="modal-info-row"><span class="modal-info-label">참가비</span><span class="modal-info-value">${escapeHtml(item.fee || "무료")}</span></div>
         ${linkRowHtml}
       `;
-      document.getElementById("modalDesc").textContent = item.description || "상세 안내가 등록되어 있지 않습니다.";
+
+      const imageWrapEl = document.getElementById("modalImageWrap");
+      const imageEl = document.getElementById("modalImage");
+      const descEl = document.getElementById("modalDesc");
+      const safeImg = sanitizeImageUrl(item.image);
+
+      if (safeImg) {
+        imageEl.src = safeImg;
+        imageEl.alt = `${item.title} 안내 이미지`;
+        imageWrapEl.style.display = "block";
+        infoListEl.insertAdjacentElement("afterend", imageWrapEl);
+        imageWrapEl.insertAdjacentElement("afterend", descEl);
+      } else {
+        imageEl.removeAttribute("src");
+        imageWrapEl.style.display = "none";
+        infoListEl.insertAdjacentElement("afterend", descEl);
+      }
+
+      descEl.textContent = item.description || "상세 안내가 등록되어 있지 않습니다.";
 
       document.getElementById("detailModal").classList.add("show");
     }
