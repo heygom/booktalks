@@ -260,7 +260,11 @@
 
     /* Main Content */
     main {
-      padding: 16px 0 60px;
+      padding: 28px 0 60px;
+    }
+
+    #listViewContainer {
+      margin-top: 4px;
     }
 
     /* List View Cards */
@@ -356,6 +360,12 @@
       color: var(--text-main);
       line-height: 1.4;
       margin-bottom: 6px;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .card-title:hover {
+      color: var(--accent);
     }
 
     .card-meta {
@@ -422,7 +432,7 @@
       background: var(--primary-hover);
     }
 
-    /* Calendar View */
+    /* Calendar View (Desktop Grid) */
     .calendar-wrapper {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -436,6 +446,8 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .calendar-header h2 {
@@ -543,6 +555,92 @@
       opacity: 0.85;
     }
 
+    /* Mobile Calendar (Date-grouped Agenda List) */
+    .mobile-calendar-agenda {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .agenda-day-group {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .agenda-day-header {
+      background: var(--surface-muted);
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .agenda-day-header.today {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .agenda-day-count {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.78;
+    }
+
+    .agenda-item {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .agenda-item:last-child {
+      border-bottom: none;
+    }
+
+    .agenda-item:hover {
+      background: #fafafa;
+    }
+
+    .agenda-item.past {
+      opacity: 0.55;
+    }
+
+    .agenda-item-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .agenda-item-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .agenda-item-meta {
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .agenda-empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-sub);
+      font-size: 14px;
+    }
+
     /* Empty / Loading State */
     .state-box {
       text-align: center;
@@ -621,6 +719,7 @@
     .modal-info-row {
       display: flex;
       gap: 12px;
+      align-items: flex-start;
     }
 
     .modal-info-label {
@@ -630,38 +729,56 @@
       color: var(--text-muted);
     }
 
+    .modal-info-value {
+      flex: 1;
+      min-width: 0;
+      word-break: break-all;
+    }
+
+    .modal-link-text {
+      color: var(--accent);
+      text-decoration: underline;
+      font-weight: 500;
+      word-break: break-all;
+    }
+
+    .modal-link-text:hover {
+      opacity: 0.8;
+    }
+
+    .modal-address-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-map-inline {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--surface-muted);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-map-inline:hover {
+      background: #e4e4e7;
+      border-color: #d4d4d8;
+    }
+
     .modal-desc {
       font-size: 14px;
       color: var(--text-sub);
       white-space: pre-line;
       line-height: 1.6;
       margin-bottom: 18px;
-    }
-
-    .modal-map-links {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .btn-map {
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 11px 12px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      background: var(--primary);
-      color: #ffffff;
-      transition: background 0.15s ease;
-    }
-
-    .btn-map:hover {
-      background: var(--primary-hover);
     }
 
     .modal-cta {
@@ -758,20 +875,21 @@
     }
 
     @media (max-width: 680px) {
-      .cal-cell {
-        min-height: 82px;
-        padding: 4px;
-      }
-      .cal-event {
-        font-size: 10.5px;
-        padding: 2px 4px;
-      }
       .controls-bar {
         flex-direction: column;
         align-items: stretch;
       }
       .search-box {
         max-width: none;
+      }
+      .calendar-wrapper {
+        padding: 14px;
+      }
+      .calendar-grid {
+        display: none;
+      }
+      .mobile-calendar-agenda {
+        display: flex;
       }
     }
   </style>
@@ -829,6 +947,7 @@
           </div>
         </div>
         <div class="calendar-grid" id="calendarGrid"></div>
+        <div class="mobile-calendar-agenda" id="mobileCalendarAgenda"></div>
       </div>
     </div>
   </main>
@@ -841,10 +960,6 @@
       <h2 class="modal-title" id="modalTitle"></h2>
       <div class="modal-info-list" id="modalInfoList"></div>
       <div class="modal-desc" id="modalDesc"></div>
-      <div class="modal-map-links" id="modalMapLinks" style="display: none;">
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-map" id="naverMapLink">네이버 지도</a>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-map" id="kakaoMapLink">카카오 지도</a>
-      </div>
       <a href="#" target="_blank" rel="noopener noreferrer" class="modal-cta" id="modalLink">안내 페이지 바로가기</a>
       <p class="modal-notice">※ 기재된 정보는 실제와 다를 수 있으니, 정확한 내용은 안내 페이지에서 확인해 주세요.</p>
     </div>
@@ -945,6 +1060,13 @@
         .replace(/'/g, "&#39;");
     }
 
+    function sanitizeUrl(urlStr) {
+      if (!urlStr) return "";
+      const trimmed = String(urlStr).trim();
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return "";
+    }
+
     function parseDateObj(dateStr) {
       if (!dateStr) return null;
       const normalized = String(dateStr).trim().replace(" ", "T");
@@ -979,6 +1101,15 @@
         ? ""
         : ` ${String(hh).padStart(2, "0")}:${String(min).padStart(2, "0")}`;
       return `${yyyy}.${mm}.${dd} (${day})${timePart}`;
+    }
+
+    function formatTimeOnly(dateStr) {
+      const d = parseDateObj(dateStr);
+      if (!d) return "";
+      const hh = d.getHours();
+      const min = d.getMinutes();
+      if (hh === 0 && min === 0 && !String(dateStr).includes(":")) return "";
+      return `${String(hh).padStart(2, "0")}:${String(min).padStart(2, "0")}`;
     }
 
     function getAvailableMonthEntries() {
@@ -1193,7 +1324,7 @@
               </div>
               <span class="card-date">${escapeHtml(formatDisplayDate(item.datetime))}</span>
             </div>
-            <h3 class="card-title" style="margin-top: 12px;">${escapeHtml(item.title)}</h3>
+            <h3 class="card-title" style="margin-top: 12px;" data-id="${escapeHtml(item.id)}">${escapeHtml(item.title)}</h3>
             <div class="card-meta">
               ${item.author ? `<span><strong>작가</strong> ${escapeHtml(item.author)}</span>` : ""}
               ${item.place ? `<span><strong>장소</strong> ${escapeHtml(item.place)}</span>` : ""}
@@ -1243,20 +1374,12 @@
       }
 
       grid.innerHTML = cardsHtml.join("");
-
-      grid.querySelectorAll(".btn-detail").forEach(btn => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const id = btn.getAttribute("data-id");
-          const target = allTalks.find(t => String(t.id) === String(id));
-          if (target) openDetailModal(target);
-        });
-      });
     }
 
     function renderCalendarView(talks) {
       const titleEl = document.getElementById("calMonthTitle");
       const gridEl = document.getElementById("calendarGrid");
+      const agendaEl = document.getElementById("mobileCalendarAgenda");
       titleEl.textContent = `${calYear}년 ${calMonth + 1}월`;
 
       const firstDay = new Date(calYear, calMonth, 1).getDay();
@@ -1278,6 +1401,7 @@
         eventsByDate[key].push(ev);
       });
 
+      // Desktop 7-column calendar grid
       for (let i = firstDay - 1; i >= 0; i--) {
         const dateNum = prevLastDate - i;
         html += `<div class="cal-cell other-month"><div class="cal-date-num">${dateNum}</div></div>`;
@@ -1311,14 +1435,57 @@
 
       gridEl.innerHTML = html;
 
-      gridEl.querySelectorAll(".cal-event").forEach(el => {
-        el.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const id = el.getAttribute("data-id");
-          const target = allTalks.find(t => String(t.id) === String(id));
-          if (target) openDetailModal(target);
+      // Mobile date-grouped agenda list
+      const daysWithEvents = [];
+      for (let day = 1; day <= lastDate; day++) {
+        const key = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const dayEvents = (eventsByDate[key] || []).slice().sort((a, b) => {
+          const da = parseDateObj(a.datetime)?.getTime() || 0;
+          const db = parseDateObj(b.datetime)?.getTime() || 0;
+          return da - db;
         });
-      });
+        if (dayEvents.length > 0) {
+          daysWithEvents.push({ day, events: dayEvents });
+        }
+      }
+
+      if (sortOrder === "desc") {
+        daysWithEvents.reverse();
+      }
+
+      if (daysWithEvents.length === 0) {
+        agendaEl.innerHTML = `<div class="agenda-empty">${calYear}년 ${calMonth + 1}월에 등록된 북토크 일정이 없습니다.</div>`;
+      } else {
+        agendaEl.innerHTML = daysWithEvents.map(({ day, events }) => {
+          const dow = dayNames[new Date(calYear, calMonth, day).getDay()];
+          const isToday = isCurrentMonth && today.getDate() === day;
+          return `
+            <section class="agenda-day-group">
+              <div class="agenda-day-header ${isToday ? "today" : ""}">
+                <span>${calMonth + 1}/${day} (${dow})${isToday ? " · 오늘" : ""}</span>
+                <span class="agenda-day-count">${events.length}건</span>
+              </div>
+              <div>
+                ${events.map(ev => {
+                  const pastClass = isPastEvent(ev.datetime) ? "past" : "";
+                  const timeStr = formatTimeOnly(ev.datetime);
+                  const subParts = [timeStr, ev.author, ev.place].filter(Boolean).join(" · ");
+                  return `
+                    <div class="agenda-item ${pastClass}" data-id="${escapeHtml(ev.id)}">
+                      <div class="agenda-item-top">
+                        <span class="badge-region">${escapeHtml(ev.region)}</span>
+                        ${timeStr ? `<span>${escapeHtml(timeStr)}</span>` : ""}
+                      </div>
+                      <div class="agenda-item-title">${escapeHtml(ev.title)}</div>
+                      ${subParts ? `<div class="agenda-item-meta">${escapeHtml(subParts)}</div>` : ""}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+          `;
+        }).join("");
+      }
     }
 
     function openDetailModal(item) {
@@ -1326,35 +1493,63 @@
         <span class="badge-region">${escapeHtml(item.region)}</span>
       `;
       document.getElementById("modalTitle").textContent = item.title;
+
+      const isOnline =
+        String(item.region).includes("온라인") ||
+        String(item.place).toLowerCase().includes("online") ||
+        String(item.place).includes("온라인") ||
+        String(item.place).toLowerCase().includes("zoom");
+      const mapQuery = (item.address || item.place || "").trim();
+      const showMapBtn = !isOnline && mapQuery && mapQuery !== "-";
+      const naverMapUrl = showMapBtn
+        ? `https://map.naver.com/p/search/${encodeURIComponent(mapQuery)}`
+        : "";
+
+      const addressRowHtml = item.address
+        ? `<div class="modal-info-row">
+             <span class="modal-info-label">주소</span>
+             <div class="modal-info-value modal-address-wrap">
+               <span>${escapeHtml(item.address)}</span>
+               ${showMapBtn ? `<a href="${naverMapUrl}" target="_blank" rel="noopener noreferrer" class="btn-map-inline">지도 보기</a>` : ""}
+             </div>
+           </div>`
+        : (showMapBtn
+            ? `<div class="modal-info-row">
+                 <span class="modal-info-label">주소</span>
+                 <div class="modal-info-value modal-address-wrap">
+                   <a href="${naverMapUrl}" target="_blank" rel="noopener noreferrer" class="btn-map-inline">지도 보기</a>
+                 </div>
+               </div>`
+            : "");
+
+      const safeLink = sanitizeUrl(item.link);
+      const linkRowHtml = safeLink
+        ? `<div class="modal-info-row">
+             <span class="modal-info-label">링크</span>
+             <div class="modal-info-value">
+               <a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" class="modal-link-text">${escapeHtml(safeLink)}</a>
+             </div>
+           </div>`
+        : "";
+
       document.getElementById("modalInfoList").innerHTML = `
-        <div class="modal-info-row"><span class="modal-info-label">일시</span><span>${escapeHtml(formatDisplayDate(item.datetime))}</span></div>
-        ${item.author ? `<div class="modal-info-row"><span class="modal-info-label">작가/출연</span><span>${escapeHtml(item.author)}</span></div>` : ""}
-        ${item.place ? `<div class="modal-info-row"><span class="modal-info-label">장소</span><span>${escapeHtml(item.place)}</span></div>` : ""}
-        ${item.address ? `<div class="modal-info-row"><span class="modal-info-label">주소</span><span>${escapeHtml(item.address)}</span></div>` : ""}
-        <div class="modal-info-row"><span class="modal-info-label">참가비</span><span>${escapeHtml(item.fee || "무료")}</span></div>
+        <div class="modal-info-row"><span class="modal-info-label">일시</span><span class="modal-info-value">${escapeHtml(formatDisplayDate(item.datetime))}</span></div>
+        ${item.author ? `<div class="modal-info-row"><span class="modal-info-label">작가/출연</span><span class="modal-info-value">${escapeHtml(item.author)}</span></div>` : ""}
+        ${item.place ? `<div class="modal-info-row"><span class="modal-info-label">장소</span><span class="modal-info-value">${escapeHtml(item.place)}</span></div>` : ""}
+        ${addressRowHtml}
+        <div class="modal-info-row"><span class="modal-info-label">참가비</span><span class="modal-info-value">${escapeHtml(item.fee || "무료")}</span></div>
+        ${linkRowHtml}
       `;
       document.getElementById("modalDesc").textContent = item.description || "상세 안내가 등록되어 있지 않습니다.";
 
-      const mapLinksEl = document.getElementById("modalMapLinks");
-      const isOnline = String(item.region).includes("온라인") || String(item.place).toLowerCase().includes("online") || String(item.place).includes("온라인") || String(item.place).toLowerCase().includes("zoom");
-      const mapQuery = (item.address || item.place || "").trim();
-
-      if (!isOnline && mapQuery && mapQuery !== "-") {
-        const encodedQuery = encodeURIComponent(mapQuery);
-        document.getElementById("naverMapLink").href = `https://map.naver.com/p/search/${encodedQuery}`;
-        document.getElementById("kakaoMapLink").href = `https://map.kakao.com/link/search/${encodedQuery}`;
-        mapLinksEl.style.display = "flex";
-      } else {
-        mapLinksEl.style.display = "none";
-      }
-
       const linkEl = document.getElementById("modalLink");
-      if (item.link) {
-        linkEl.href = item.link;
+      if (safeLink) {
+        linkEl.href = safeLink;
         linkEl.style.display = "block";
       } else {
         linkEl.style.display = "none";
       }
+
       document.getElementById("detailModal").classList.add("show");
     }
 
@@ -1541,16 +1736,9 @@
       });
 
       document.addEventListener("click", (e) => {
-        const detailBtn = e.target.closest(".btn-detail");
-        if (detailBtn) {
-          const id = detailBtn.getAttribute("data-id");
-          const target = allTalks.find(t => String(t.id) === String(id));
-          if (target) openDetailModal(target);
-          return;
-        }
-        const calEvent = e.target.closest(".cal-event");
-        if (calEvent) {
-          const id = calEvent.getAttribute("data-id");
+        const clickable = e.target.closest(".card-title, .btn-detail, .cal-event, .agenda-item");
+        if (clickable) {
+          const id = clickable.getAttribute("data-id");
           const target = allTalks.find(t => String(t.id) === String(id));
           if (target) openDetailModal(target);
         }
