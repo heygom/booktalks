@@ -17,12 +17,6 @@
       --primary-hover: #27272a;
       --accent: #2563eb;
       --accent-soft: #eff6ff;
-      --open-bg: #ecfdf5;
-      --open-text: #047857;
-      --closed-bg: #f4f4f5;
-      --closed-text: #71717a;
-      --soon-bg: #fffbeb;
-      --soon-text: #b45309;
       --radius: 12px;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
       --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
@@ -186,15 +180,16 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .region-tabs {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
       scrollbar-width: none;
-      flex: 1;
+      max-width: 100%;
     }
 
     .region-tabs::-webkit-scrollbar {
@@ -250,20 +245,6 @@
       padding: 24px 0 60px;
     }
 
-    .summary-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      font-size: 13.5px;
-      color: var(--text-sub);
-    }
-
-    .summary-bar strong {
-      color: var(--text-main);
-      font-weight: 700;
-    }
-
     /* List View Cards */
     .talk-grid {
       display: grid;
@@ -289,6 +270,39 @@
       box-shadow: var(--shadow-md);
     }
 
+    .talk-card.ad-card {
+      background: var(--surface-muted);
+      border: 1px dashed #cbd5e1;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 196px;
+      box-shadow: none;
+    }
+
+    .talk-card.ad-card:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .ad-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .ad-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -310,28 +324,6 @@
       border-radius: 6px;
       background: var(--accent-soft);
       color: var(--accent);
-    }
-
-    .badge-status {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-
-    .badge-status.open {
-      background: var(--open-bg);
-      color: var(--open-text);
-    }
-
-    .badge-status.soon {
-      background: var(--soon-bg);
-      color: var(--soon-text);
-    }
-
-    .badge-status.closed {
-      background: var(--closed-bg);
-      color: var(--closed-text);
     }
 
     .card-date {
@@ -524,11 +516,6 @@
       transition: opacity 0.15s;
     }
 
-    .cal-event.closed {
-      background: var(--closed-bg);
-      color: var(--closed-text);
-    }
-
     .cal-event.past {
       opacity: 0.45;
       filter: grayscale(40%);
@@ -630,7 +617,41 @@
       color: var(--text-sub);
       white-space: pre-line;
       line-height: 1.6;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+    }
+
+    .modal-map-links {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-map {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-map:hover {
+      opacity: 0.88;
+    }
+
+    .btn-map.naver {
+      background: #03c75a;
+      color: #ffffff;
+    }
+
+    .btn-map.kakao {
+      background: #fee500;
+      color: #191919;
     }
 
     .modal-cta {
@@ -644,6 +665,18 @@
       border-radius: 10px;
       text-decoration: none;
       font-size: 15px;
+    }
+
+    .modal-cta:hover {
+      background: var(--primary-hover);
+    }
+
+    .modal-notice {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.45;
     }
 
     /* Region Order Modal */
@@ -728,13 +761,6 @@
         </div>
 
         <div class="filter-actions">
-          <select id="statusFilter" class="select-control" aria-label="접수 상태 필터">
-            <option value="all">전체 상태</option>
-            <option value="open">접수중</option>
-            <option value="soon">오픈예정</option>
-            <option value="closed">마감</option>
-          </select>
-
           <select id="sortOrder" class="select-control" aria-label="정렬 기준">
             <option value="asc">일정 빠른순</option>
             <option value="desc">일정 늦은순</option>
@@ -782,7 +808,12 @@
       <h2 class="modal-title" id="modalTitle"></h2>
       <div class="modal-info-list" id="modalInfoList"></div>
       <div class="modal-desc" id="modalDesc"></div>
-      <a href="#" target="_blank" rel="noopener noreferrer" class="modal-cta" id="modalLink">상세 안내 바로가기</a>
+      <div class="modal-map-links" id="modalMapLinks" style="display: none;">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-map naver" id="naverMapLink">네이버 지도</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-map kakao" id="kakaoMapLink">카카오 지도</a>
+      </div>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="modal-cta" id="modalLink">안내 페이지 바로가기</a>
+      <p class="modal-notice">※ 기재된 정보는 실제와 다를 수 있으니, 정확한 내용은 안내 페이지에서 확인해 주세요.</p>
     </div>
   </div>
 
@@ -809,7 +840,6 @@
     let allTalks = [];
 
     let selectedRegion = "전체";
-    let selectedStatus = "all";
     let searchQuery = "";
     let sortOrder = "asc";
     let currentView = "list";
@@ -891,13 +921,6 @@
       return `${yyyy}.${mm}.${dd} (${day})${timePart}`;
     }
 
-    function getStatusLabel(status) {
-      if (status === "open") return "접수중";
-      if (status === "soon") return "오픈예정";
-      if (status === "closed") return "마감";
-      return status || "안내";
-    }
-
     function getAvailableMonthEntries() {
       if (!manifestData || !manifestData.years) return [];
       const entries = [];
@@ -969,10 +992,10 @@
             author: item.author || "",
             region: item.region || "기타",
             place: item.place || "",
+            address: item.address || "",
             host: item.host || "",
             datetime: item.datetime || item.date || "",
             fee: item.fee || "무료",
-            status: item.status || "open",
             link: item.link || "",
             description: item.description || ""
           };
@@ -1079,10 +1102,9 @@
       const filtered = allTalks.filter(item => {
         if (currentView !== "calendar" && isPastEvent(item.datetime)) return false;
         const matchRegion = selectedRegion === "전체" || item.region === selectedRegion;
-        const matchStatus = selectedStatus === "all" || item.status === selectedStatus;
         const matchQuery = !q || [item.title, item.author, item.place, item.region]
           .some(field => String(field).toLowerCase().includes(q));
-        return matchRegion && matchStatus && matchQuery;
+        return matchRegion && matchQuery;
       });
 
       return filtered.sort((a, b) => {
@@ -1101,18 +1123,8 @@
       }
     }
 
-    function renderListView(talks) {
-      const grid = document.getElementById("talkGrid");
-      if (talks.length === 0) {
-        grid.innerHTML = `
-          <div class="state-box" style="grid-column: 1 / -1;">
-            <p>조건에 맞는 예정된 북토크 일정이 없습니다.</p>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = talks.map(item => `
+    function createTalkCardHtml(item) {
+      return `
         <article class="talk-card">
           <div>
             <div class="card-top">
@@ -1130,11 +1142,47 @@
           <div class="card-footer">
             <span class="card-fee">${escapeHtml(item.fee || "무료")}</span>
             <div class="card-actions">
-              <button type="button" class="btn-detail" data-id="${escapeHtml(item.id)}">상세보기</button>
+              <button type="button" class="btn-detail" data-id="${escapeHtml(item.id)}">상세 보기</button>
             </div>
           </div>
         </article>
-      `).join("");
+      `;
+    }
+
+    function createAdCardHtml() {
+      return `
+        <article class="talk-card ad-card" aria-label="광고 영역">
+          <div>
+            <span class="ad-badge">AD</span>
+            <p class="ad-text">나중에 여기 광고 딱!</p>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderListView(talks) {
+      const grid = document.getElementById("talkGrid");
+      if (talks.length === 0) {
+        grid.innerHTML = `
+          <div class="state-box" style="grid-column: 1 / -1;">
+            <p>조건에 맞는 예정된 북토크 일정이 없습니다.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const cardsHtml = [];
+      talks.forEach((item, idx) => {
+        if (idx === 2) {
+          cardsHtml.push(createAdCardHtml());
+        }
+        cardsHtml.push(createTalkCardHtml(item));
+      });
+      if (talks.length === 2) {
+        cardsHtml.push(createAdCardHtml());
+      }
+
+      grid.innerHTML = cardsHtml.join("");
 
       grid.querySelectorAll(".btn-detail").forEach(btn => {
         btn.addEventListener("click", (e) => {
@@ -1186,7 +1234,7 @@
             ${dayEvents.map(ev => {
               const pastClass = isPastEvent(ev.datetime) ? "past" : "";
               return `
-                <div class="cal-event ${escapeHtml(ev.status)} ${pastClass}" data-id="${escapeHtml(ev.id)}" title="${escapeHtml(ev.title)}">
+                <div class="cal-event ${pastClass}" data-id="${escapeHtml(ev.id)}" title="${escapeHtml(ev.title)}">
                   ${escapeHtml(ev.title)}
                 </div>
               `;
@@ -1222,9 +1270,24 @@
         <div class="modal-info-row"><span class="modal-info-label">일시</span><span>${escapeHtml(formatDisplayDate(item.datetime))}</span></div>
         ${item.author ? `<div class="modal-info-row"><span class="modal-info-label">작가/출연</span><span>${escapeHtml(item.author)}</span></div>` : ""}
         ${item.place ? `<div class="modal-info-row"><span class="modal-info-label">장소</span><span>${escapeHtml(item.place)}</span></div>` : ""}
+        ${item.address ? `<div class="modal-info-row"><span class="modal-info-label">주소</span><span>${escapeHtml(item.address)}</span></div>` : ""}
         <div class="modal-info-row"><span class="modal-info-label">참가비</span><span>${escapeHtml(item.fee || "무료")}</span></div>
       `;
       document.getElementById("modalDesc").textContent = item.description || "상세 안내가 등록되어 있지 않습니다.";
+
+      const mapLinksEl = document.getElementById("modalMapLinks");
+      const isOnline = String(item.region).includes("온라인") || String(item.place).toLowerCase().includes("online") || String(item.place).includes("온라인") || String(item.place).toLowerCase().includes("zoom");
+      const mapQuery = (item.address || item.place || "").trim();
+
+      if (!isOnline && mapQuery && mapQuery !== "-") {
+        const encodedQuery = encodeURIComponent(mapQuery);
+        document.getElementById("naverMapLink").href = `https://map.naver.com/p/search/${encodedQuery}`;
+        document.getElementById("kakaoMapLink").href = `https://map.kakao.com/link/search/${encodedQuery}`;
+        mapLinksEl.style.display = "flex";
+      } else {
+        mapLinksEl.style.display = "none";
+      }
+
       const linkEl = document.getElementById("modalLink");
       if (item.link) {
         linkEl.href = item.link;
@@ -1285,11 +1348,6 @@
         searchQuery = "";
         searchInput.value = "";
         clearSearchBtn.style.display = "none";
-        renderCurrentView();
-      });
-
-      document.getElementById("statusFilter").addEventListener("change", e => {
-        selectedStatus = e.target.value;
         renderCurrentView();
       });
 
