@@ -904,19 +904,57 @@
     }
 
     function getAvailableMonthEntries() {
-      if (!manifestData || !Array.isArray(manifestData.years)) return [];
+      if (!manifestData || !manifestData.years) return [];
       const entries = [];
-      manifestData.years.forEach(yObj => {
-        const yearStr = String(yObj.year);
-        if (Array.isArray(yObj.months)) {
-          yObj.months.forEach(mObj => {
-            const monthStr = String(mObj.month).padStart(2, "0");
-            const ym = `${yearStr}-${monthStr}`;
-            const file = mObj.file || `${yearStr}/event-${ym}.json`;
-            entries.push({ year: yearStr, month: monthStr, ym, file, count: mObj.count || 0 });
-          });
-        }
-      });
+
+      const processYearMonths = (yearStr, monthsVal) => {
+        if (!Array.isArray(monthsVal)) return;
+        monthsVal.forEach(mItem => {
+          if (typeof mItem === "string") {
+            const trimmed = mItem.trim();
+            let ym = trimmed;
+            let monthStr = "";
+            if (/^\d{4}-\d{2}$/.test(trimmed)) {
+              ym = trimmed;
+              monthStr = trimmed.split("-")[1];
+            } else if (/^\d{1,2}$/.test(trimmed)) {
+              monthStr = trimmed.padStart(2, "0");
+              ym = `${yearStr}-${monthStr}`;
+            } else {
+              return;
+            }
+            const file = `${yearStr}/event-${ym}.json`;
+            entries.push({ year: yearStr, month: monthStr, ym, file, count: 0 });
+          } else if (mItem && typeof mItem === "object") {
+            const rawMonth = String(mItem.month || mItem.ym || "");
+            const monthMatch = rawMonth.match(/(\d{1,2})$/);
+            const monthStr = monthMatch ? monthMatch[1].padStart(2, "0") : "";
+            const ym = /^\d{4}-\d{2}$/.test(rawMonth)
+              ? rawMonth
+              : (monthStr ? `${yearStr}-${monthStr}` : "");
+            if (!ym) return;
+            const file = mItem.file || `${yearStr}/event-${ym}.json`;
+            entries.push({ year: yearStr, month: monthStr, ym, file, count: mItem.count || 0 });
+          }
+        });
+      };
+
+      if (Array.isArray(manifestData.years)) {
+        manifestData.years.forEach(yObj => {
+          if (!yObj || typeof yObj !== "object") return;
+          const yearStr = String(yObj.year || "");
+          if (!yearStr) return;
+          processYearMonths(yearStr, yObj.months);
+        });
+      } else if (typeof manifestData.years === "object") {
+        Object.keys(manifestData.years).forEach(yearKey => {
+          const yearStr = String(yearKey);
+          const yVal = manifestData.years[yearKey];
+          const monthsVal = Array.isArray(yVal) ? yVal : yVal?.months;
+          processYearMonths(yearStr, monthsVal);
+        });
+      }
+
       return entries.sort((a, b) => a.ym.localeCompare(b.ym));
     }
 
@@ -1148,7 +1186,6 @@
       const dayNames = ["일", "월", "화", "수", "목", "금", "토"];
       let html = dayNames.map(d => `<div class="cal-day-name">${d}</div>`).join("");
 
-      // Map events by YYYY-MM-DD
       const eventsByDate = {};
       talks.forEach(ev => {
         const d = parseDateObj(ev.datetime);
@@ -1158,13 +1195,11 @@
         eventsByDate[key].push(ev);
       });
 
-      // Prev month trailing days
       for (let i = firstDay - 1; i >= 0; i--) {
         const dateNum = prevLastDate - i;
         html += `<div class="cal-cell other-month"><div class="cal-date-num">${dateNum}</div></div>`;
       }
 
-      // Current month days
       for (let day = 1; day <= lastDate; day++) {
         const key = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
         const dayEvents = eventsByDate[key] || [];
@@ -1185,7 +1220,6 @@
         `;
       }
 
-      // Next month leading days
       const totalCells = firstDay + lastDate;
       const trailingCells = (7 - (totalCells % 7)) % 7;
       for (let i = 1; i <= trailingCells; i++) {
@@ -1257,7 +1291,6 @@
       });
     }
 
-    // Event Listeners
     document.addEventListener("DOMContentLoaded", () => {
       const siteTitleBtn = document.getElementById("siteTitleBtn");
       if (siteTitleBtn) {
@@ -1343,7 +1376,6 @@
         renderCurrentView();
       });
 
-      // Detail Modal Close
       const detailModal = document.getElementById("detailModal");
       document.getElementById("closeDetailModal").addEventListener("click", () => {
         detailModal.classList.remove("show");
@@ -1352,7 +1384,6 @@
         if (e.target === detailModal) detailModal.classList.remove("show");
       });
 
-      // Order Modal Controls
       const orderModal = document.getElementById("orderModal");
       document.getElementById("openOrderModalBtn").addEventListener("click", () => {
         tempOrderList = getOrderedRegions();
