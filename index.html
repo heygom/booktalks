@@ -753,6 +753,53 @@
       color: var(--text-sub);
     }
 
+    /* Detail Modal Top Navigation Bar */
+    .modal-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-right: 40px;
+      flex-wrap: wrap;
+    }
+
+    .modal-nav-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .modal-nav-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .modal-nav-btn:hover:not(:disabled) {
+      background: var(--surface-muted);
+    }
+
+    .modal-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .modal-nav-counter {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 42px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
     .modal-title {
       font-size: 20px;
       font-weight: 800;
@@ -1052,7 +1099,14 @@
   <div class="modal-backdrop" id="detailModal">
     <div class="modal-card">
       <button type="button" class="modal-close" id="closeDetailModal" aria-label="닫기">×</button>
-      <div class="badges" id="modalBadges"></div>
+      <div class="modal-top-bar">
+        <div class="badges" id="modalBadges"></div>
+        <div class="modal-nav-group" id="modalNavGroup">
+          <button type="button" class="modal-nav-btn" id="modalPrevBtn" aria-label="이전 북토크">← 이전</button>
+          <span class="modal-nav-counter" id="modalNavCounter">1 / 1</span>
+          <button type="button" class="modal-nav-btn" id="modalNextBtn" aria-label="다음 북토크">다음 →</button>
+        </div>
+      </div>
       <h2 class="modal-title" id="modalTitle"></h2>
       <div class="modal-info-list" id="modalInfoList"></div>
       <div class="modal-image-wrap" id="modalImageWrap" style="display: none;">
@@ -1125,6 +1179,9 @@
     let tempOrderList = [];
     const dayEventsByKey = {};
     let pendingSafeUrl = "";
+
+    let modalNavList = [];
+    let modalNavIndex = -1;
 
     function loadCustomRegionOrder() {
       try {
@@ -1572,7 +1629,7 @@
         const timeStr = formatTimeOnly(ev.datetime);
         const subParts = [ev.author, ev.place].filter(Boolean).join(" · ");
         return `
-          <div class="day-event-card ${pastClass}" data-id="${escapeHtml(ev.id)}">
+          <div class="day-event-card ${pastClass}" data-id="${escapeHtml(ev.id)}" data-date-key="${escapeHtml(key)}">
             <div class="day-event-top">
               <span class="badge-region">${escapeHtml(ev.region)}</span>
               <span>${timeStr ? escapeHtml(timeStr) : `${calMonth + 1}/${day} (${dayNames[new Date(calYear, calMonth, day).getDay()]})`}</span>
@@ -1700,7 +1757,32 @@
       }
     }
 
-    function openDetailModal(item) {
+    function updateModalNavUI() {
+      const navGroup = document.getElementById("modalNavGroup");
+      const prevBtn = document.getElementById("modalPrevBtn");
+      const nextBtn = document.getElementById("modalNextBtn");
+      const counterEl = document.getElementById("modalNavCounter");
+
+      if (!modalNavList || modalNavList.length <= 1 || modalNavIndex < 0) {
+        navGroup.style.display = "none";
+        return;
+      }
+
+      navGroup.style.display = "inline-flex";
+      counterEl.textContent = `${modalNavIndex + 1} / ${modalNavList.length}`;
+      prevBtn.disabled = modalNavIndex <= 0;
+      nextBtn.disabled = modalNavIndex >= modalNavList.length - 1;
+    }
+
+    function openDetailModal(item, navContextList = null) {
+      if (Array.isArray(navContextList) && navContextList.length > 0) {
+        modalNavList = navContextList;
+      } else if (!modalNavList.some(t => String(t.id) === String(item.id))) {
+        modalNavList = getFilteredTalks();
+      }
+      modalNavIndex = modalNavList.findIndex(t => String(t.id) === String(item.id));
+      updateModalNavUI();
+
       document.getElementById("modalBadges").innerHTML = `
         <span class="badge-region">${escapeHtml(item.region)}</span>
       `;
@@ -1775,7 +1857,17 @@
 
       descEl.textContent = item.description || "상세 안내가 등록되어 있지 않습니다.";
 
+      const modalCard = document.querySelector("#detailModal .modal-card");
+      if (modalCard) modalCard.scrollTop = 0;
+
       document.getElementById("detailModal").classList.add("show");
+    }
+
+    function navigateDetailModal(step) {
+      if (!modalNavList || modalNavList.length === 0) return;
+      const nextIdx = modalNavIndex + step;
+      if (nextIdx < 0 || nextIdx >= modalNavList.length) return;
+      openDetailModal(modalNavList[nextIdx], modalNavList);
     }
 
     function renderOrderModalList() {
@@ -1910,6 +2002,25 @@
         if (e.target === detailModal) detailModal.classList.remove("show");
       });
 
+      document.getElementById("modalPrevBtn").addEventListener("click", () => {
+        navigateDetailModal(-1);
+      });
+      document.getElementById("modalNextBtn").addEventListener("click", () => {
+        navigateDetailModal(1);
+      });
+
+      document.addEventListener("keydown", e => {
+        const linkConfirmOpen = document.getElementById("linkConfirmModal").classList.contains("show");
+        if (!detailModal.classList.contains("show") || linkConfirmOpen) return;
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          navigateDetailModal(-1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          navigateDetailModal(1);
+        }
+      });
+
       const linkConfirmModal = document.getElementById("linkConfirmModal");
       const closeLinkConfirm = () => {
         pendingSafeUrl = "";
@@ -1975,8 +2086,15 @@
           const id = clickable.getAttribute("data-id");
           const target = allTalks.find(t => String(t.id) === String(id));
           if (target) {
+            let contextList = getFilteredTalks();
+            if (clickable.classList.contains("day-event-card")) {
+              const dateKey = clickable.getAttribute("data-date-key");
+              if (dateKey && dayEventsByKey[dateKey]) {
+                contextList = dayEventsByKey[dateKey];
+              }
+            }
             dayEventsModal.classList.remove("show");
-            openDetailModal(target);
+            openDetailModal(target, contextList);
           }
         }
       });
