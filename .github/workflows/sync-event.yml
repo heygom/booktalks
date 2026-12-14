@@ -121,7 +121,6 @@ jobs:
               const iDatetime = idx(["일시", "날짜", "datetime", "date"]);
               const iPlace = idx(["장소", "서점", "place"]);
               const iAddress = idx(["주소", "도로명주소", "address"]);
-              const iFee = idx(["참가비", "비용", "fee"]);
               const iImage = idx(["이미지", "image"]);
               const iDesc = idx(["소개", "설명", "내용", "description"]);
               const iLink = idx(["신청링크", "링크", "url", "link"]);
@@ -149,7 +148,6 @@ jobs:
                   datetime,
                   place,
                   address: (r[iAddress] || "").trim(),
-                  fee: (r[iFee] || "무료").trim(),
                   image: (r[iImage] || "").trim(),
                   description: (r[iDesc] || "").trim(),
                   link: (r[iLink] || "").trim()
