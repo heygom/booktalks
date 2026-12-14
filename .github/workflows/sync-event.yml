@@ -5,6 +5,11 @@ on:
     - cron: "0 * * * *"   # 매시간 정각 실행 (UTC 기준)
   workflow_dispatch:      # GitHub Actions 탭에서 수동 실행 가능
 
+# 같은 워크플로가 겹쳐 실행되어 push 충돌이 나는 것을 방지
+concurrency:
+  group: sync-event-main
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -165,6 +170,9 @@ jobs:
             const yearsObj = {};
             const sortedYears = Array.from(grouped.keys()).sort();
 
+            // 실제 내용이 달라진 파일만 기록해 불필요한 커밋을 방지
+            let dataChanged = false;
+
             for (const year of sortedYears) {
               const yearDir = path.join(DATA_DIR, year);
               fs.mkdirSync(yearDir, { recursive: true });
@@ -176,19 +184,46 @@ jobs:
               for (const ym of sortedYMs) {
                 const items = monthMap.get(ym);
                 const filePath = path.join(yearDir, `event-${ym}.json`);
-                fs.writeFileSync(filePath, JSON.stringify(items, null, 2) + "\n", "utf8");
+                const content = JSON.stringify(items, null, 2) + "\n";
+                const previous = fs.existsSync(filePath)
+                  ? fs.readFileSync(filePath, "utf8")
+                  : null;
+
+                if (previous !== content) {
+                  fs.writeFileSync(filePath, content, "utf8");
+                  dataChanged = true;
+                }
               }
             }
 
+            const manifestPath = path.join(DATA_DIR, "manifest.json");
+            let previousManifest = null;
+            if (fs.existsSync(manifestPath)) {
+              try {
+                previousManifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+              } catch (error) {
+                console.warn("기존 manifest.json을 읽지 못해 새로 생성합니다.", error);
+              }
+            }
+
+            const yearsChanged =
+              JSON.stringify(previousManifest?.years ?? null) !== JSON.stringify(yearsObj);
+
+            // 데이터나 연도/월 목록이 바뀐 경우에만 updatedAt 갱신
             const manifest = {
-              updatedAt: new Date().toISOString(),
+              updatedAt: (dataChanged || yearsChanged || !previousManifest)
+                ? new Date().toISOString()
+                : previousManifest.updatedAt,
               years: yearsObj
             };
-            fs.writeFileSync(
-              path.join(DATA_DIR, "manifest.json"),
-              JSON.stringify(manifest, null, 2) + "\n",
-              "utf8"
-            );
+            const manifestContent = JSON.stringify(manifest, null, 2) + "\n";
+            const previousManifestContent = fs.existsSync(manifestPath)
+              ? fs.readFileSync(manifestPath, "utf8")
+              : null;
+
+            if (previousManifestContent !== manifestContent) {
+              fs.writeFileSync(manifestPath, manifestContent, "utf8");
+            }
           })();
           EOF
 
@@ -201,5 +236,8 @@ jobs:
             echo "No changes in data/"
           else
             git commit -m "chore: sync deduplicated yearly/monthly booktalk JSON files"
-            git push
+
+            # Checkout 이후 원격 main에 추가된 커밋을 반영한 뒤 push
+            git pull --rebase origin main
+            git push origin main
           fi
