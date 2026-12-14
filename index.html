@@ -727,6 +727,15 @@
       z-index: 120;
     }
 
+    .modal-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 640px;
+    }
+
     .modal-card {
       background: var(--surface);
       border-radius: 16px;
@@ -737,6 +746,47 @@
       position: relative;
       max-height: 88vh;
       overflow-y: auto;
+    }
+
+    .modal-side-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      transition: background 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+      z-index: 102;
+    }
+
+    .modal-side-nav:hover:not(:disabled) {
+      background: var(--surface-muted);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .modal-side-nav:disabled {
+      opacity: 0.28;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .modal-side-nav.prev {
+      left: 4px;
+    }
+
+    .modal-side-nav.next {
+      right: 4px;
     }
 
     .modal-close {
@@ -751,53 +801,6 @@
       font-size: 18px;
       cursor: pointer;
       color: var(--text-sub);
-    }
-
-    /* Detail Modal Top Navigation Bar */
-    .modal-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-right: 40px;
-      flex-wrap: wrap;
-    }
-
-    .modal-nav-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .modal-nav-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-main);
-      padding: 4px 10px;
-      border-radius: 7px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease, opacity 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .modal-nav-btn:hover:not(:disabled) {
-      background: var(--surface-muted);
-    }
-
-    .modal-nav-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    .modal-nav-counter {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      min-width: 42px;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
     }
 
     .modal-title {
@@ -1025,6 +1028,9 @@
       .mobile-calendar-agenda {
         display: flex;
       }
+      .modal-side-nav {
+        display: none;
+      }
     }
   </style>
 </head>
@@ -1097,23 +1103,20 @@
 
   <!-- Detail Modal -->
   <div class="modal-backdrop" id="detailModal">
-    <div class="modal-card">
-      <button type="button" class="modal-close" id="closeDetailModal" aria-label="닫기">×</button>
-      <div class="modal-top-bar">
+    <div class="modal-stage">
+      <button type="button" class="modal-side-nav prev" id="modalPrevBtn" aria-label="이전 북토크" title="이전 북토크 (←)">‹</button>
+      <div class="modal-card">
+        <button type="button" class="modal-close" id="closeDetailModal" aria-label="닫기">×</button>
         <div class="badges" id="modalBadges"></div>
-        <div class="modal-nav-group" id="modalNavGroup">
-          <button type="button" class="modal-nav-btn" id="modalPrevBtn" aria-label="이전 북토크">← 이전</button>
-          <span class="modal-nav-counter" id="modalNavCounter">1 / 1</span>
-          <button type="button" class="modal-nav-btn" id="modalNextBtn" aria-label="다음 북토크">다음 →</button>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <div class="modal-info-list" id="modalInfoList"></div>
+        <div class="modal-image-wrap" id="modalImageWrap" style="display: none;">
+          <img id="modalImage" src="" alt="북토크 안내 이미지" />
         </div>
+        <div class="modal-desc" id="modalDesc"></div>
+        <p class="modal-notice">※ 기재된 정보는 실제와 다를 수 있으니 정확한 내용은 안내 페이지에서 확인해 주세요.</p>
       </div>
-      <h2 class="modal-title" id="modalTitle"></h2>
-      <div class="modal-info-list" id="modalInfoList"></div>
-      <div class="modal-image-wrap" id="modalImageWrap" style="display: none;">
-        <img id="modalImage" src="" alt="북토크 안내 이미지" />
-      </div>
-      <div class="modal-desc" id="modalDesc"></div>
-      <p class="modal-notice">※ 기재된 정보는 실제와 다를 수 있으니 정확한 내용은 안내 페이지에서 확인해 주세요.</p>
+      <button type="button" class="modal-side-nav next" id="modalNextBtn" aria-label="다음 북토크" title="다음 북토크 (→)">›</button>
     </div>
   </div>
 
@@ -1757,19 +1760,18 @@
       }
     }
 
-    function updateModalNavUI() {
-      const navGroup = document.getElementById("modalNavGroup");
+    function updateModalSideNavUI() {
       const prevBtn = document.getElementById("modalPrevBtn");
       const nextBtn = document.getElementById("modalNextBtn");
-      const counterEl = document.getElementById("modalNavCounter");
 
       if (!modalNavList || modalNavList.length <= 1 || modalNavIndex < 0) {
-        navGroup.style.display = "none";
+        prevBtn.style.display = "none";
+        nextBtn.style.display = "none";
         return;
       }
 
-      navGroup.style.display = "inline-flex";
-      counterEl.textContent = `${modalNavIndex + 1} / ${modalNavList.length}`;
+      prevBtn.style.display = "inline-flex";
+      nextBtn.style.display = "inline-flex";
       prevBtn.disabled = modalNavIndex <= 0;
       nextBtn.disabled = modalNavIndex >= modalNavList.length - 1;
     }
@@ -1781,7 +1783,7 @@
         modalNavList = getFilteredTalks();
       }
       modalNavIndex = modalNavList.findIndex(t => String(t.id) === String(item.id));
-      updateModalNavUI();
+      updateModalSideNavUI();
 
       document.getElementById("modalBadges").innerHTML = `
         <span class="badge-region">${escapeHtml(item.region)}</span>
