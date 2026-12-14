@@ -84,6 +84,46 @@
       margin-top: 2px;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-header-primary,
+    .btn-header-secondary {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-header-primary {
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-header-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-header-secondary {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+    }
+
+    .btn-header-secondary:hover {
+      background: var(--surface-muted);
+      border-color: #d4d4d8;
+    }
+
     /* Controls Bar */
     .controls-bar {
       display: flex;
@@ -272,39 +312,6 @@
     .talk-card:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
-    }
-
-    .talk-card.ad-card {
-      background: var(--surface-muted);
-      border: 1px dashed #cbd5e1;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      min-height: 196px;
-      box-shadow: none;
-    }
-
-    .talk-card.ad-card:hover {
-      transform: none;
-      box-shadow: none;
-    }
-
-    .ad-badge {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-      display: inline-block;
-    }
-
-    .ad-text {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-sub);
     }
 
     .card-top {
@@ -965,6 +972,23 @@
       line-height: 1.45;
     }
 
+    .form-modal-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .form-pending-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
     /* Region Order Modal */
     .order-list {
       display: flex;
@@ -1042,6 +1066,10 @@
           <h1 id="siteTitleBtn" title="클릭하여 새로고침">전국 북토크 캘린더</h1>
           <p>전국의 독립서점, 도서관, 출판사가 여는 저자와의 만남 일정</p>
         </div>
+        <div class="header-actions">
+          <button type="button" class="btn-header-primary" id="openReportFormBtn">일정 제보</button>
+          <button type="button" class="btn-header-secondary" id="openSuggestionFormBtn">건의</button>
+        </div>
       </div>
 
       <div class="controls-bar">
@@ -1105,7 +1133,7 @@
   <div class="modal-backdrop" id="detailModal">
     <div class="modal-stage">
       <button type="button" class="modal-side-nav prev" id="modalPrevBtn" aria-label="이전 북토크" title="이전 북토크 (←)">‹</button>
-      <div class="modal-card">
+      <div class="modal-card" id="detailModalCard">
         <button type="button" class="modal-close" id="closeDetailModal" aria-label="닫기">×</button>
         <div class="badges" id="modalBadges"></div>
         <h2 class="modal-title" id="modalTitle"></h2>
@@ -1140,6 +1168,21 @@
     </div>
   </div>
 
+  <!-- Google Form Info / Pending Modal -->
+  <div class="modal-backdrop" id="formInfoModal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeFormInfoModal" aria-label="닫기">×</button>
+      <h2 class="modal-title" id="formInfoTitle"></h2>
+      <p class="form-modal-desc" id="formInfoDesc"></p>
+      <div class="form-pending-box" id="formInfoPendingBox">
+        구글 폼 주소가 아직 연결되지 않았습니다. 코드 상단의 <code>REPORT_FORM_URL</code> 또는 <code>SUGGESTION_FORM_URL</code>에 폼 URL을 입력하면 바로 새 창으로 연결됩니다.
+      </div>
+      <div class="modal-footer-actions">
+        <button type="button" class="btn-detail" id="closeFormInfoBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Region Order Modal -->
   <div class="modal-backdrop" id="orderModal">
     <div class="modal-card">
@@ -1157,6 +1200,12 @@
   <script>
     const MANIFEST_URL = "./data/manifest.json";
     const REGION_ORDER_STORAGE_KEY = "booktalk_region_custom_order_v1";
+    const SELECTED_REGION_STORAGE_KEY = "booktalk_selected_region_v1";
+
+    // 구글 폼 연결용 URL (생성 후 주소 입력)
+    const REPORT_FORM_URL = "";
+    const SUGGESTION_FORM_URL = "";
+
     const DEFAULT_REGIONS = [
       "강원", "경기/인천", "광주/전라", "대구/경북",
       "대전/충청", "부산/울산/경남", "서울", "온라인", "제주"
@@ -1171,7 +1220,7 @@
     const loadedMonths = new Set();
     let allTalks = [];
 
-    let selectedRegion = "전체";
+    let selectedRegion = loadSavedRegion();
     let searchQuery = "";
     let sortOrder = "asc";
     let currentView = "list";
@@ -1185,6 +1234,27 @@
 
     let modalNavList = [];
     let modalNavIndex = -1;
+
+    function loadSavedRegion() {
+      try {
+        const saved = localStorage.getItem(SELECTED_REGION_STORAGE_KEY);
+        if (saved && typeof saved === "string" && saved.trim()) {
+          return saved.trim();
+        }
+      } catch (e) {
+        console.warn("선택 지역 로드 실패:", e);
+      }
+      return "전체";
+    }
+
+    function saveSelectedRegion(region) {
+      selectedRegion = region || "전체";
+      try {
+        localStorage.setItem(SELECTED_REGION_STORAGE_KEY, selectedRegion);
+      } catch (e) {
+        console.warn("선택 지역 저장 실패:", e);
+      }
+    }
 
     function loadCustomRegionOrder() {
       try {
@@ -1295,6 +1365,23 @@
       }
 
       document.getElementById("linkConfirmModal").classList.add("show");
+    }
+
+    function handleGoogleFormAction(type) {
+      const isReport = type === "report";
+      const rawUrl = isReport ? REPORT_FORM_URL : SUGGESTION_FORM_URL;
+      const safeUrl = sanitizeUrl(rawUrl);
+
+      if (safeUrl) {
+        window.open(safeUrl, "_blank", "noopener,noreferrer");
+        return;
+      }
+
+      document.getElementById("formInfoTitle").textContent = isReport ? "일정 제보 안내" : "건의 안내";
+      document.getElementById("formInfoDesc").textContent = isReport
+        ? "독립서점, 도서관, 출판사 등의 북토크 일정을 제보할 수 있는 구글 폼을 준비 중입니다."
+        : "사이트 개선 의견이나 일정 수정·오류 제보를 남길 수 있는 구글 폼을 준비 중입니다.";
+      document.getElementById("formInfoModal").classList.add("show");
     }
 
     function sanitizeImageUrl(urlStr) {
@@ -1509,7 +1596,7 @@
       const regions = ["전체", ...getOrderedRegions()];
 
       if (!regions.includes(selectedRegion)) {
-        selectedRegion = "전체";
+        saveSelectedRegion("전체");
       }
 
       container.innerHTML = regions.map(region => `
@@ -1520,7 +1607,7 @@
 
       container.querySelectorAll(".region-chip").forEach(btn => {
         btn.addEventListener("click", () => {
-          selectedRegion = btn.getAttribute("data-region");
+          saveSelectedRegion(btn.getAttribute("data-region"));
           renderRegionTabs();
           renderCurrentView();
         });
@@ -1579,17 +1666,6 @@
       `;
     }
 
-    function createAdCardHtml() {
-      return `
-        <article class="talk-card ad-card" aria-label="광고 영역">
-          <div>
-            <span class="ad-badge">AD</span>
-            <p class="ad-text">나중에 여기 광고 딱!</p>
-          </div>
-        </article>
-      `;
-    }
-
     function renderListView(talks) {
       const grid = document.getElementById("talkGrid");
       if (talks.length === 0) {
@@ -1601,18 +1677,7 @@
         return;
       }
 
-      const cardsHtml = [];
-      talks.forEach((item, idx) => {
-        if (idx === 4) {
-          cardsHtml.push(createAdCardHtml());
-        }
-        cardsHtml.push(createTalkCardHtml(item));
-      });
-      if (talks.length > 0 && talks.length <= 4) {
-        cardsHtml.push(createAdCardHtml());
-      }
-
-      grid.innerHTML = cardsHtml.join("");
+      grid.innerHTML = talks.map(item => createTalkCardHtml(item)).join("");
     }
 
     function openDayEventsModal(key, day, dow, isToday) {
@@ -1859,7 +1924,7 @@
 
       descEl.textContent = item.description || "상세 안내가 등록되어 있지 않습니다.";
 
-      const modalCard = document.querySelector("#detailModal .modal-card");
+      const modalCard = document.getElementById("detailModalCard");
       if (modalCard) modalCard.scrollTop = 0;
 
       document.getElementById("detailModal").classList.add("show");
@@ -1909,6 +1974,21 @@
           window.location.reload();
         });
       }
+
+      document.getElementById("openReportFormBtn").addEventListener("click", () => {
+        handleGoogleFormAction("report");
+      });
+      document.getElementById("openSuggestionFormBtn").addEventListener("click", () => {
+        handleGoogleFormAction("suggestion");
+      });
+
+      const formInfoModal = document.getElementById("formInfoModal");
+      const closeFormInfo = () => formInfoModal.classList.remove("show");
+      document.getElementById("closeFormInfoModal").addEventListener("click", closeFormInfo);
+      document.getElementById("closeFormInfoBtn").addEventListener("click", closeFormInfo);
+      formInfoModal.addEventListener("click", e => {
+        if (e.target === formInfoModal) closeFormInfo();
+      });
 
       const modalImageEl = document.getElementById("modalImage");
       const modalImageWrapEl = document.getElementById("modalImageWrap");
@@ -1997,6 +2077,7 @@
       });
 
       const detailModal = document.getElementById("detailModal");
+      const detailModalCard = document.getElementById("detailModalCard");
       document.getElementById("closeDetailModal").addEventListener("click", () => {
         detailModal.classList.remove("show");
       });
@@ -2010,6 +2091,45 @@
       document.getElementById("modalNextBtn").addEventListener("click", () => {
         navigateDetailModal(1);
       });
+
+      // Mobile touch swipe navigation inside detail modal
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchTracking = false;
+
+      detailModalCard.addEventListener("touchstart", e => {
+        if (!detailModal.classList.contains("show")) return;
+        if (e.touches.length !== 1) {
+          touchTracking = false;
+          return;
+        }
+        if (e.target.closest("button, a, img")) {
+          touchTracking = false;
+          return;
+        }
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchTracking = true;
+      }, { passive: true });
+
+      detailModalCard.addEventListener("touchend", e => {
+        if (!touchTracking || !detailModal.classList.contains("show")) return;
+        touchTracking = false;
+        if (!e.changedTouches || e.changedTouches.length === 0) return;
+
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        const absX = Math.abs(dx);
+        const absY = Math.abs(dy);
+
+        if (absX >= 55 && absX > absY * 1.4) {
+          if (dx < 0) {
+            navigateDetailModal(1);
+          } else {
+            navigateDetailModal(-1);
+          }
+        }
+      }, { passive: true });
 
       document.addEventListener("keydown", e => {
         const linkConfirmOpen = document.getElementById("linkConfirmModal").classList.contains("show");
