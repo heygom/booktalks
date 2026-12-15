@@ -753,6 +753,7 @@
       position: relative;
       max-height: 88vh;
       overflow-y: auto;
+      overflow-x: hidden;
     }
 
     .modal-side-nav {
@@ -815,6 +816,8 @@
       font-weight: 800;
       margin: 10px 0 14px;
       line-height: 1.35;
+      overflow-wrap: anywhere;
+      word-break: keep-all;
     }
 
     .modal-image-wrap {
@@ -904,10 +907,6 @@
     .link-check-status {
       font-weight: 700;
       margin-bottom: 8px;
-      color: var(--text-main);
-    }
-
-    .link-check-box.is-warn .link-check-status {
       color: var(--warn-text);
     }
 
@@ -962,6 +961,7 @@
       white-space: pre-line;
       line-height: 1.6;
       margin-bottom: 8px;
+      overflow-wrap: anywhere;
     }
 
     .modal-notice {
@@ -977,6 +977,7 @@
       color: var(--text-sub);
       line-height: 1.6;
       margin-bottom: 18px;
+      overflow-wrap: anywhere;
     }
 
     .form-pending-box {
@@ -987,6 +988,7 @@
       font-size: 13px;
       color: var(--text-sub);
       margin-bottom: 18px;
+      overflow-wrap: anywhere;
     }
 
     /* Region Order Modal */
@@ -1000,18 +1002,30 @@
     .order-item {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 10px;
       padding: 10px 14px;
       background: var(--surface-muted);
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
+      min-width: 0;
+    }
+
+    .order-item-label {
+      flex: 1;
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      line-height: 1.45;
     }
 
     .order-btns {
       display: flex;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .order-btns button {
@@ -1033,6 +1047,7 @@
       display: flex;
       gap: 8px;
       justify-content: flex-end;
+      flex-wrap: wrap;
     }
 
     @media (max-width: 680px) {
@@ -1053,7 +1068,7 @@
         display: flex;
       }
       .modal-side-nav {
-        display: none;
+        display: none !important;
       }
     }
   </style>
@@ -1148,18 +1163,18 @@
     </div>
   </div>
 
-  <!-- External Link Safety Check Modal -->
+  <!-- External Link Safety Check Modal (Shown for suspicious links) -->
   <div class="modal-backdrop" id="linkConfirmModal">
     <div class="modal-card">
       <button type="button" class="modal-close" id="closeLinkConfirmModal" aria-label="닫기">×</button>
       <h2 class="modal-title">외부 링크 이동 확인</h2>
       <p style="font-size: 13.5px; color: var(--text-sub);">
-        선택한 안내 페이지로 이동하기 전에 주소와 안전 검사 결과를 확인해 주세요.
+        주의가 필요한 링크 패턴이 감지되었습니다. 주소와 항목을 확인한 뒤 이동해 주세요.
       </p>
-      <div class="link-check-box" id="linkCheckBox">
-        <div class="link-check-status" id="linkCheckStatus"></div>
+      <div class="link-check-box is-warn" id="linkCheckBox">
+        <div class="link-check-status" id="linkCheckStatus">주의 필요 — 아래 항목을 확인해 주세요</div>
         <div class="link-check-url" id="linkCheckUrl"></div>
-        <ul class="link-check-reasons" id="linkCheckReasons" style="display: none;"></ul>
+        <ul class="link-check-reasons" id="linkCheckReasons"></ul>
       </div>
       <div class="modal-footer-actions">
         <button type="button" class="btn-detail" id="cancelLinkConfirmBtn">취소</button>
@@ -1201,6 +1216,7 @@
     const MANIFEST_URL = "./data/manifest.json";
     const REGION_ORDER_STORAGE_KEY = "booktalk_region_custom_order_v1";
     const SELECTED_REGION_STORAGE_KEY = "booktalk_selected_region_v1";
+    const SORT_ORDER_STORAGE_KEY = "booktalk_sort_order_v1";
 
     // 구글 폼 연결용 URL (생성 후 주소 입력)
     const REPORT_FORM_URL = "";
@@ -1222,7 +1238,7 @@
 
     let selectedRegion = loadSavedRegion();
     let searchQuery = "";
-    let sortOrder = "asc";
+    let sortOrder = loadSavedSortOrder();
     let currentView = "list";
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth();
@@ -1234,6 +1250,10 @@
 
     let modalNavList = [];
     let modalNavIndex = -1;
+
+    function isMobileViewport() {
+      return window.matchMedia("(max-width: 680px)").matches;
+    }
 
     function loadSavedRegion() {
       try {
@@ -1253,6 +1273,27 @@
         localStorage.setItem(SELECTED_REGION_STORAGE_KEY, selectedRegion);
       } catch (e) {
         console.warn("선택 지역 저장 실패:", e);
+      }
+    }
+
+    function loadSavedSortOrder() {
+      try {
+        const saved = localStorage.getItem(SORT_ORDER_STORAGE_KEY);
+        if (saved === "asc" || saved === "desc") {
+          return saved;
+        }
+      } catch (e) {
+        console.warn("정렬 기준 로드 실패:", e);
+      }
+      return "asc";
+    }
+
+    function saveSortOrder(order) {
+      sortOrder = (order === "desc") ? "desc" : "asc";
+      try {
+        localStorage.setItem(SORT_ORDER_STORAGE_KEY, sortOrder);
+      } catch (e) {
+        console.warn("정렬 기준 저장 실패:", e);
       }
     }
 
@@ -1339,31 +1380,21 @@
       };
     }
 
-    function openLinkConfirmModal(rawUrl) {
+    function handleExternalLinkClick(rawUrl) {
       const safeUrl = sanitizeUrl(rawUrl);
       if (!safeUrl) return;
       const check = analyzeLinkSafety(safeUrl);
-      pendingSafeUrl = safeUrl;
 
-      const boxEl = document.getElementById("linkCheckBox");
-      const statusEl = document.getElementById("linkCheckStatus");
-      const urlEl = document.getElementById("linkCheckUrl");
-      const reasonsEl = document.getElementById("linkCheckReasons");
-
-      urlEl.textContent = safeUrl;
-
-      if (check.isSuspicious) {
-        boxEl.classList.add("is-warn");
-        statusEl.textContent = "주의 필요 — 아래 항목을 확인해 주세요";
-        reasonsEl.innerHTML = check.reasons.map(r => `<li>${escapeHtml(r)}</li>`).join("");
-        reasonsEl.style.display = "block";
-      } else {
-        boxEl.classList.remove("is-warn");
-        statusEl.textContent = "기본 URL 형식 검사 통과 (외부 사이트로 이동합니다)";
-        reasonsEl.innerHTML = "";
-        reasonsEl.style.display = "none";
+      if (!check.isSuspicious) {
+        window.open(safeUrl, "_blank", "noopener,noreferrer");
+        return;
       }
 
+      pendingSafeUrl = safeUrl;
+      const urlEl = document.getElementById("linkCheckUrl");
+      const reasonsEl = document.getElementById("linkCheckReasons");
+      urlEl.textContent = safeUrl;
+      reasonsEl.innerHTML = check.reasons.map(r => `<li>${escapeHtml(r)}</li>`).join("");
       document.getElementById("linkConfirmModal").classList.add("show");
     }
 
@@ -1829,7 +1860,7 @@
       const prevBtn = document.getElementById("modalPrevBtn");
       const nextBtn = document.getElementById("modalNextBtn");
 
-      if (!modalNavList || modalNavList.length <= 1 || modalNavIndex < 0) {
+      if (isMobileViewport() || !modalNavList || modalNavList.length <= 1 || modalNavIndex < 0) {
         prevBtn.style.display = "none";
         nextBtn.style.display = "none";
         return;
@@ -1945,7 +1976,7 @@
       }
       listEl.innerHTML = tempOrderList.map((region, idx) => `
         <div class="order-item">
-          <span>${idx + 1}. ${escapeHtml(region)}</span>
+          <span class="order-item-label">${idx + 1}. ${escapeHtml(region)}</span>
           <div class="order-btns">
             <button type="button" data-idx="${idx}" data-dir="-1" ${idx === 0 ? "disabled" : ""}>▲</button>
             <button type="button" data-idx="${idx}" data-dir="1" ${idx === tempOrderList.length - 1 ? "disabled" : ""}>▼</button>
@@ -1968,6 +1999,9 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      const sortOrderSelect = document.getElementById("sortOrder");
+      sortOrderSelect.value = sortOrder;
+
       const siteTitleBtn = document.getElementById("siteTitleBtn");
       if (siteTitleBtn) {
         siteTitleBtn.addEventListener("click", () => {
@@ -2011,8 +2045,8 @@
         renderCurrentView();
       });
 
-      document.getElementById("sortOrder").addEventListener("change", e => {
-        sortOrder = e.target.value;
+      sortOrderSelect.addEventListener("change", e => {
+        saveSortOrder(e.target.value);
         renderCurrentView();
       });
 
@@ -2090,6 +2124,12 @@
       });
       document.getElementById("modalNextBtn").addEventListener("click", () => {
         navigateDetailModal(1);
+      });
+
+      window.addEventListener("resize", () => {
+        if (detailModal.classList.contains("show")) {
+          updateModalSideNavUI();
+        }
       });
 
       // Mobile touch swipe navigation inside detail modal
@@ -2189,7 +2229,7 @@
         const linkBtn = e.target.closest(".modal-link-btn");
         if (linkBtn) {
           const targetUrl = linkBtn.getAttribute("data-safe-url");
-          openLinkConfirmModal(targetUrl);
+          handleExternalLinkClick(targetUrl);
           return;
         }
 
