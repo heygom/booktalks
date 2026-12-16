@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>전국 북토크 캘린더</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./favicon.png" />
   <style>
     :root {
       --bg: #f8f9fa;
@@ -66,7 +68,17 @@
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text-main);
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .site-logo {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
     }
 
     #siteTitleBtn {
@@ -81,7 +93,7 @@
     .title-wrap p {
       font-size: 13.5px;
       color: var(--text-sub);
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
     .header-actions {
@@ -1077,7 +1089,10 @@
     <div class="container">
       <div class="header-top">
         <div class="title-wrap">
-          <h1 id="siteTitleBtn" title="클릭하여 새로고침">전국 북토크 캘린더</h1>
+          <h1 id="siteTitleBtn" title="클릭하여 새로고침">
+            <img src="./favicon.png" alt="" class="site-logo" />
+            <span>전국 북토크 캘린더</span>
+          </h1>
           <p>전국의 독립서점, 도서관, 출판사가 여는 저자와의 만남 일정</p>
         </div>
         <div class="header-actions">
