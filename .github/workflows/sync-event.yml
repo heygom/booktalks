@@ -2,7 +2,7 @@ name: Sync Booktalk Monthly JSON
 
 on:
   schedule:
-    - cron: "0 * * * *"   # 매시간 정각 실행 (UTC 기준)
+    - cron: "17 * * * *"   # 매시 17분 실행 (UTC 기준)
   workflow_dispatch:      # GitHub Actions 탭에서 수동 실행 가능
 
 # 같은 워크플로가 겹쳐 실행되어 push 충돌이 나는 것을 방지
