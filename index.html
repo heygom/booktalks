@@ -823,17 +823,17 @@
     .modal-image-wrap {
       margin-bottom: 16px;
       border-radius: 10px;
-      overflow: hidden;
+      overflow-x: auto;
+      overflow-y: hidden;
       border: 1px solid var(--border);
       background: var(--surface-muted);
     }
 
     .modal-image-wrap img {
       display: block;
-      width: 100%;
+      width: auto;
+      max-width: none;
       height: auto;
-      max-height: 460px;
-      object-fit: contain;
     }
 
     .modal-info-list {
@@ -1156,7 +1156,7 @@
         <div class="modal-image-wrap" id="modalImageWrap" style="display: none;">
           <img id="modalImage" src="" alt="북토크 안내 이미지" />
         </div>
-        <div class="modal-desc" id="modalDesc"></div>
+        <div class="modal-desc" id="modalDesc" style="display: none;"></div>
         <p class="modal-notice">※ 기재된 정보는 실제와 다를 수 있으니 정확한 내용은 안내 페이지에서 확인해 주세요.</p>
       </div>
       <button type="button" class="modal-side-nav next" id="modalNextBtn" aria-label="다음 북토크" title="다음 북토크 (→)">›</button>
@@ -1946,14 +1946,24 @@
         imageEl.alt = `${item.title} 안내 이미지`;
         imageWrapEl.style.display = "block";
         infoListEl.insertAdjacentElement("afterend", imageWrapEl);
-        imageWrapEl.insertAdjacentElement("afterend", descEl);
       } else {
         imageEl.removeAttribute("src");
         imageWrapEl.style.display = "none";
-        infoListEl.insertAdjacentElement("afterend", descEl);
       }
 
-      descEl.textContent = item.description || "상세 안내가 등록되어 있지 않습니다.";
+      const trimmedDesc = String(item.description || "").trim();
+      if (trimmedDesc) {
+        descEl.textContent = trimmedDesc;
+        descEl.style.display = "block";
+        if (safeImg) {
+          imageWrapEl.insertAdjacentElement("afterend", descEl);
+        } else {
+          infoListEl.insertAdjacentElement("afterend", descEl);
+        }
+      } else {
+        descEl.textContent = "";
+        descEl.style.display = "none";
+      }
 
       const modalCard = document.getElementById("detailModalCard");
       if (modalCard) modalCard.scrollTop = 0;
