@@ -262,5 +262,77 @@
     "image": "",
     "description": "송파글마루도서관에서 열리는 이집트 신화 주제 북토크",
     "link": "https://hrbook.co.kr/songpa-geulmaru-egypt-myth-booktalk-2026/"
+  },
+  {
+    "id": "2026-12-23",
+    "title": "[북토크] 『오염된 동반자』",
+    "author": "김지혜, 임연경",
+    "region": "서울",
+    "datetime": "2026-12-17 19:00",
+    "place": "캣츠랩",
+    "address": "서울특별시 마포구 연희로 19-1, 2층",
+    "image": "https://catslab.kr/wp-content/uploads/2026/12/오동-캣츠랩북토크-1-2.jpg",
+    "description": "카이스트 인류세센터 김지혜 저자와 임연경 연구위원의 대담 북토크 (온·오프라인 병행)",
+    "link": "https://catslab.kr/%EB%B6%81%ED%86%A0%ED%81%AC-%E3%80%8E%EC%98%A4%EC%97%BC%EB%90%9C-%EB%8F%99%EB%B0%98%EC%9E%90%E3%80%8F/"
+  },
+  {
+    "id": "2026-12-24",
+    "title": "[허들링] 오영 작가 북토크",
+    "author": "오영",
+    "region": "광주/전라",
+    "datetime": "2026-12-23 00:00",
+    "place": "잘익은언어들",
+    "address": "전북특별자치도 전주시 덕진구 거북바우로 68-1",
+    "image": "https://zrxcwiyowheezfrxofri.supabase.co/storage/v1/object/sign/board-attachments/wellbooks-stories/cmqtku2hs00013k06njgg6hz1/cmxfhxkfx0001cra99ndnchic/1796782695473-bcdf2a0f-48c6-47a2-bfca-6daaf926bd32-huddling-booktalk-card2.jpg?token=eyJraWQiOiJiNWE5OTBlMC0xNGM5LTRkM2MtYmI1NS1mZmZiMmYyNmQxNjUiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJib2FyZC1hdHRhY2htZW50cy93ZWxsYm9va3Mtc3Rvcmllcy9jbXF0a3UyaHMwMDAxM2swNm5qZ2c2aHoxL2NteGZoeGtmeDAwMDFjcmE5OW5kbmNoaWMvMTc5Njc4MjY5NTQ3My1iY2RmMmEwZi00OGM2LTQ3YTItYmZjYS02ZGFhZjkyNmJkMzItaHVkZGxpbmctYm9va3RhbGstY2FyZDIuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQyNjYxMSwiZXhwIjoxNzk3NDMwMjExfQ.nGTykfXLTj2hFu8I9sjD3sPZ_AWRPdtbaedeHrBFyBI",
+    "description": "도쿄에서 전주로 온 오영 작가의 그림책 『허들링』 출간 기념 첫 북토크",
+    "link": "https://wellbooks.co.kr/stories/%ED%97%88%EB%93%A4%EB%A7%81%EC%98%A4%EC%98%81-%EC%9E%91%EA%B0%80-%EB%B6%81%ED%86%A0%ED%81%AC"
+  },
+  {
+    "id": "2026-12-25",
+    "title": "『박태웅의 AI 사회』 출간 기념 저자 북토크",
+    "author": "박태웅",
+    "region": "서울",
+    "datetime": "2026-12-29 19:00",
+    "place": "영풍문고 여의도IFC몰점 갤러리 아카이브",
+    "address": "서울특별시 영등포구 국제금융로 10",
+    "image": "https://cdn.ypbooks.co.kr/image/editor-contents/202612/f8023ce0-4b9f-4e10-b368-eb9e6a6142c6.png",
+    "description": "AI 시대 국가와 사회, 인간이 준비해야 할 과제를 다루는 박태웅 저자 북토크 (신청 ~12/25)",
+    "link": "https://www.ypbooks.co.kr/onlineEvent/mainTheme/1612?srsltid=AY6E963z999FVLkL0l67nWS22PhLSZIqqDbmI2Zpt4qJ1jyfqova_YZX"
+  },
+  {
+    "id": "2026-12-26",
+    "title": "[2026 성과공유회] 책문화 살롱 〈어떻게 연결되고 있는가〉",
+    "author": "김경원, 한연진",
+    "region": "서울",
+    "datetime": "2026-12-19 13:00",
+    "place": "강동중앙도서관 다목적홀",
+    "address": "",
+    "image": "",
+    "description": "작가·출판사·서점이 함께 책이 독자에게 닿는 과정을 이야기하는 강동중앙도서관 책문화 살롱 북토크",
+    "link": "https://www.gdlibrary.or.kr/ja/menu/681/tmpr/lctr-evnt/reading/101526"
+  },
+  {
+    "id": "2026-12-27",
+    "title": "[클래스24] <하늘 마을 택배>시리즈 김경미 작가 북토크",
+    "author": "김경미",
+    "region": "서울",
+    "datetime": "2026-12-19 14:00",
+    "place": "예스24 강서NC점",
+    "address": "서울특별시 강서구 강서로 56길 17",
+    "image": "",
+    "description": "『하늘 마을 택배』 시리즈 김경미 작가와 함께하는 소중한 사람과 함께하는 시간 북토크",
+    "link": "https://event.yes24.com/class?eventNo=278214"
+  },
+  {
+    "id": "2026-12-28",
+    "title": "그림책 북토크 [다정한 쉼표, 어른의 그림책]",
+    "author": "박지연",
+    "region": "서울",
+    "datetime": "2026-12-19 11:00",
+    "place": "Cafe 그림책박물관",
+    "address": "",
+    "image": "https://picturebook-museum.com/cmmn/fileView?path=/ckeditor//RECRUIT&physical=1797385350730.jpg&contentType=image",
+    "description": "『초코가루를 사러 가는 길에』 박지연 작가와 작품 세계 및 창작 이야기를 나누는 북토크",
+    "link": "https://picturebook-museum.com/article/RECRUIT/detail/3279"
   }
 ]
