@@ -63,22 +63,32 @@
       flex-wrap: wrap;
     }
 
+    .title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .site-logo {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .title-text {
+      display: flex;
+      flex-direction: column;
+    }
+
     .title-wrap h1 {
       font-size: 24px;
       font-weight: 800;
       letter-spacing: -0.02em;
+      line-height: 1.25;
       color: var(--text-main);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .site-logo {
-      width: 28px;
-      height: 28px;
-      object-fit: contain;
-      flex-shrink: 0;
-      display: block;
+      display: inline-block;
     }
 
     #siteTitleBtn {
@@ -93,7 +103,8 @@
     .title-wrap p {
       font-size: 13.5px;
       color: var(--text-sub);
-      margin-top: 4px;
+      margin-top: 3px;
+      line-height: 1.4;
     }
 
     .header-actions {
@@ -1062,6 +1073,10 @@
     }
 
     @media (max-width: 680px) {
+      .site-logo {
+        width: 46px;
+        height: 46px;
+      }
       .controls-bar {
         flex-direction: column;
         align-items: stretch;
@@ -1088,12 +1103,12 @@
   <header>
     <div class="container">
       <div class="header-top">
-        <div class="title-wrap">
-          <h1 id="siteTitleBtn" title="클릭하여 새로고침">
-            <img src="./favicon.png" alt="" class="site-logo" />
-            <span>전국 북토크 캘린더</span>
-          </h1>
-          <p>전국의 독립서점, 도서관, 출판사가 여는 저자와의 만남 일정</p>
+        <div class="title-wrap" id="siteTitleBtn" title="클릭하여 새로고침">
+          <img src="./favicon.png" alt="" class="site-logo" />
+          <div class="title-text">
+            <h1>전국 북토크 캘린더</h1>
+            <p>전국의 독립서점, 도서관, 출판사가 여는 저자와의 만남 일정</p>
+          </div>
         </div>
         <div class="header-actions">
           <button type="button" class="btn-header-primary" id="openReportFormBtn">일정 제보</button>
