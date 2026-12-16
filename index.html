@@ -8,23 +8,24 @@
   <link rel="apple-touch-icon" href="./favicon.png" />
   <style>
     :root {
-      --bg: #f8f9fa;
-      --surface: #ffffff;
-      --surface-muted: #f1f3f5;
-      --text-main: #18181b;
-      --text-sub: #52525b;
-      --text-muted: #8e8e93;
-      --border: #e4e4e7;
-      --primary: #18181b;
-      --primary-hover: #27272a;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
+      --bg: #faf8f4;
+      --surface: #fffefb;
+      --surface-muted: #f2efe9;
+      --text-main: #1c1b18;
+      --text-sub: #57544d;
+      --text-muted: #8a857b;
+      --border: #e5e0d5;
+      --primary: #1c1b18;
+      --primary-hover: #32302b;
+      --accent: #1f6f50;
+      --accent-soft: #eaf5ef;
+      --accent-border: #b9decb;
       --warn-bg: #fef3c7;
       --warn-text: #92400e;
       --warn-border: #fcd34d;
-      --radius: 12px;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+      --radius: 10px;
+      --shadow-sm: 0 1px 2px rgba(28, 27, 24, 0.04);
+      --shadow-md: 0 6px 18px rgba(28, 27, 24, 0.07);
     }
 
     * {
@@ -42,16 +43,16 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
     /* Header */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 24px 0 20px;
+      padding: 26px 0 20px;
     }
 
     .header-top {
@@ -66,7 +67,7 @@
     .title-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .site-logo {
@@ -117,7 +118,7 @@
     .btn-header-primary,
     .btn-header-secondary {
       padding: 8px 14px;
-      border-radius: 10px;
+      border-radius: 8px;
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
@@ -127,13 +128,14 @@
     }
 
     .btn-header-primary {
-      border: 1px solid var(--primary);
-      background: var(--primary);
+      border: 1px solid var(--accent);
+      background: var(--accent);
       color: #ffffff;
     }
 
     .btn-header-primary:hover {
-      background: var(--primary-hover);
+      background: #17573e;
+      border-color: #17573e;
     }
 
     .btn-header-secondary {
@@ -144,13 +146,13 @@
 
     .btn-header-secondary:hover {
       background: var(--surface-muted);
-      border-color: #d4d4d8;
+      border-color: #d5cfc2;
     }
 
     /* Controls Bar */
     .controls-bar {
       display: flex;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
@@ -159,15 +161,15 @@
     .search-box {
       position: relative;
       flex: 1;
-      min-width: 220px;
-      max-width: 380px;
+      min-width: 240px;
+      max-width: 440px;
     }
 
     .search-box input {
       width: 100%;
       padding: 9px 34px 9px 14px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       font-size: 14px;
       background: var(--surface-muted);
       color: var(--text-main);
@@ -177,8 +179,8 @@
     .search-box input:focus {
       outline: none;
       background: var(--surface);
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(31, 111, 80, 0.12);
     }
 
     .clear-search {
@@ -204,7 +206,7 @@
     .select-control {
       padding: 8px 12px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       font-size: 13.5px;
       background: var(--surface);
       color: var(--text-main);
@@ -215,7 +217,7 @@
       display: inline-flex;
       background: var(--surface-muted);
       padding: 3px;
-      border-radius: 10px;
+      border-radius: 8px;
       border: 1px solid var(--border);
     }
 
@@ -226,7 +228,7 @@
       font-size: 13px;
       font-weight: 600;
       color: var(--text-sub);
-      border-radius: 7px;
+      border-radius: 6px;
       cursor: pointer;
       transition: all 0.15s;
     }
@@ -263,8 +265,8 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-sub);
-      padding: 6px 13px;
-      border-radius: 999px;
+      padding: 6px 12px;
+      border-radius: 7px;
       font-size: 13px;
       font-weight: 500;
       white-space: nowrap;
@@ -273,23 +275,24 @@
     }
 
     .region-chip:hover {
-      border-color: #a1a1aa;
+      border-color: #c5beb0;
       color: var(--text-main);
+      background: var(--surface-muted);
     }
 
     .region-chip.active {
-      background: var(--primary);
+      background: var(--accent);
       color: #ffffff;
-      border-color: var(--primary);
+      border-color: var(--accent);
       font-weight: 600;
     }
 
     .region-order-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-muted);
+      border: 1px dashed #cfc8b8;
+      background: transparent;
       color: var(--text-sub);
       padding: 6px 11px;
-      border-radius: 999px;
+      border-radius: 7px;
       font-size: 12.5px;
       font-weight: 600;
       white-space: nowrap;
@@ -299,13 +302,14 @@
     }
 
     .region-order-btn:hover {
-      background: #e4e4e7;
+      background: var(--surface-muted);
       color: var(--text-main);
+      border-style: solid;
     }
 
     /* Main Content */
     main {
-      padding: 28px 0 60px;
+      padding: 28px 0 64px;
     }
 
     #listViewContainer {
@@ -315,26 +319,29 @@
     /* List View Cards */
     .talk-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+      gap: 18px;
     }
 
     .talk-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
     .talk-card:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
+      border-color: #d4cdc0;
+      border-left-color: var(--accent);
     }
 
     .card-top {
@@ -353,11 +360,12 @@
 
     .badge-region {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 3px 9px;
-      border-radius: 6px;
+      border-radius: 5px;
       background: var(--accent-soft);
       color: var(--accent);
+      border: 1px solid var(--accent-border);
     }
 
     .badge-warn {
@@ -378,13 +386,14 @@
     }
 
     .card-title {
-      font-size: 16.5px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--text-main);
       line-height: 1.4;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       cursor: pointer;
       transition: color 0.15s ease;
+      word-break: keep-all;
     }
 
     .card-title:hover {
@@ -405,12 +414,17 @@
       gap: 6px;
     }
 
+    .card-meta strong {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
     .card-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding-top: 12px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--surface-muted);
       gap: 8px;
     }
 
@@ -427,7 +441,7 @@
 
     .btn-detail, .btn-link {
       padding: 6px 12px;
-      border-radius: 8px;
+      border-radius: 7px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -446,13 +460,13 @@
     }
 
     .btn-link {
-      border: 1px solid var(--primary);
-      background: var(--primary);
+      border: 1px solid var(--accent);
+      background: var(--accent);
       color: #ffffff;
     }
 
     .btn-link:hover {
-      background: var(--primary-hover);
+      background: #17573e;
     }
 
     /* Calendar View (Desktop Grid) */
@@ -460,7 +474,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -486,8 +500,9 @@
     .cal-nav button {
       border: 1px solid var(--border);
       background: var(--surface);
+      color: var(--text-main);
       padding: 6px 12px;
-      border-radius: 8px;
+      border-radius: 7px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -518,8 +533,8 @@
       overflow: hidden;
     }
 
-    .cal-day-name:first-child { color: #dc2626; }
-    .cal-day-name:last-child { color: #2563eb; }
+    .cal-day-name:first-child { color: #b91c1c; }
+    .cal-day-name:last-child { color: #1f6f50; }
 
     .cal-cell {
       min-height: 104px;
@@ -541,16 +556,16 @@
     }
 
     .cal-cell.has-events:hover {
-      background: #f8faff;
+      background: #f4faf7;
     }
 
     .cal-cell.other-month {
-      background: #fafafa;
+      background: #f6f4ef;
       color: var(--text-muted);
     }
 
     .cal-cell.today {
-      background: #f8fafc;
+      background: #f7faf8;
     }
 
     .cal-date-num {
@@ -565,7 +580,7 @@
     }
 
     .cal-cell.today .cal-date-num {
-      background: var(--primary);
+      background: var(--accent);
       color: #ffffff;
     }
 
@@ -574,9 +589,10 @@
       display: inline-flex;
       align-items: center;
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: 6px;
       background: var(--accent-soft);
       color: var(--accent);
+      border: 1px solid var(--accent-border);
       font-size: 12px;
       font-weight: 700;
       line-height: 1.2;
@@ -585,6 +601,7 @@
     .cal-count-badge.past {
       background: var(--surface-muted);
       color: var(--text-muted);
+      border-color: var(--border);
     }
 
     /* Day Events Modal List */
@@ -598,7 +615,7 @@
     .day-event-card {
       border: 1px solid var(--border);
       background: var(--bg);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 13px 15px;
       cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease;
@@ -663,14 +680,14 @@
     }
 
     .agenda-day-header.today {
-      background: var(--primary);
+      background: var(--accent);
       color: #ffffff;
     }
 
     .agenda-day-count {
       font-size: 12px;
       font-weight: 600;
-      opacity: 0.78;
+      opacity: 0.85;
     }
 
     .agenda-item {
@@ -685,7 +702,7 @@
     }
 
     .agenda-item:hover {
-      background: #fafafa;
+      background: #f6f4ef;
     }
 
     .agenda-item.past {
@@ -741,7 +758,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(28, 27, 24, 0.48);
       display: none;
       align-items: center;
       justify-content: center;
@@ -768,15 +785,16 @@
 
     .modal-card {
       background: var(--surface);
-      border-radius: 16px;
+      border-radius: 14px;
       max-width: 520px;
       width: 100%;
       padding: 24px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 20px 40px rgba(28, 27, 24, 0.2);
       position: relative;
       max-height: 88vh;
       overflow-y: auto;
       overflow-x: hidden;
+      border: 1px solid var(--border);
     }
 
     .modal-side-nav {
@@ -796,7 +814,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 6px 16px rgba(28, 27, 24, 0.14);
       transition: background 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
       z-index: 102;
     }
@@ -973,8 +991,8 @@
     }
 
     .btn-map-inline:hover {
-      background: #e4e4e7;
-      border-color: #d4d4d8;
+      background: #e6e1d6;
+      border-color: #d4cdc0;
     }
 
     .modal-desc {
@@ -1073,9 +1091,15 @@
     }
 
     @media (max-width: 680px) {
+      .container {
+        padding: 0 18px;
+      }
       .site-logo {
         width: 46px;
         height: 46px;
+      }
+      .talk-grid {
+        grid-template-columns: 1fr;
       }
       .controls-bar {
         flex-direction: column;
