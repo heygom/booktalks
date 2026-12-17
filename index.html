@@ -1808,119 +1808,152 @@
       document.getElementById("dayEventsModal").classList.add("show");
     }
 
-    function renderCalendarView(talks) {
-      const titleEl = document.getElementById("calMonthTitle");
-      const gridEl = document.getElementById("calendarGrid");
-      const agendaEl = document.getElementById("mobileCalendarAgenda");
-      titleEl.textContent = `${calYear}년 ${calMonth + 1}월`;
+      function scrollMobileAgendaToToday(year, monthIndex, daysWithEvents) {
+        if (!isMobileViewport()) return;
+        const agendaEl = document.getElementById("mobileCalendarAgenda");
+        if (!agendaEl || !daysWithEvents || daysWithEvents.length === 0) return;
 
-      const firstDay = new Date(calYear, calMonth, 1).getDay();
-      const lastDate = new Date(calYear, calMonth + 1, 0).getDate();
-      const prevLastDate = new Date(calYear, calMonth, 0).getDate();
+        const today = new Date();
+        const isCurrentMonth = today.getFullYear() === year && today.getMonth() === monthIndex;
+        if (!isCurrentMonth) return;
 
-      const today = new Date();
-      const isCurrentMonth = today.getFullYear() === calYear && today.getMonth() === calMonth;
+        const todayNum = today.getDate();
+        let targetGroup = agendaEl.querySelector(`.agenda-day-group[data-day="${todayNum}"]`);
 
-      const dayNames = ["일", "월", "화", "수", "목", "금", "토"];
-      let html = dayNames.map(d => `<div class="cal-day-name">${d}</div>`).join("");
+        if (!targetGroup) {
+          const upcoming = daysWithEvents.find(d => d.day >= todayNum);
+          if (upcoming) {
+            targetGroup = agendaEl.querySelector(`.agenda-day-group[data-day="${upcoming.day}"]`);
+          }
+        }
 
-      Object.keys(dayEventsByKey).forEach(k => delete dayEventsByKey[k]);
+        if (!targetGroup) return;
 
-      talks.forEach(ev => {
-        const d = parseDateObj(ev.datetime);
-        if (!d) return;
-        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-        if (!dayEventsByKey[key]) dayEventsByKey[key] = [];
-        dayEventsByKey[key].push(ev);
-      });
-
-      Object.keys(dayEventsByKey).forEach(key => {
-        dayEventsByKey[key].sort((a, b) => {
-          const da = parseDateObj(a.datetime)?.getTime() || 0;
-          const db = parseDateObj(b.datetime)?.getTime() || 0;
-          return da - db;
+        requestAnimationFrame(() => {
+          const headerEl = document.querySelector("header");
+          const headerOffset = headerEl ? Math.min(headerEl.offsetHeight * 0.25, 48) : 16;
+          const rect = targetGroup.getBoundingClientRect();
+          const absoluteTop = window.scrollY + rect.top - headerOffset;
+          window.scrollTo({
+            top: Math.max(0, absoluteTop),
+            behavior: "auto"
+          });
         });
-      });
-
-      for (let i = firstDay - 1; i >= 0; i--) {
-        const dateNum = prevLastDate - i;
-        html += `<div class="cal-cell other-month"><div class="cal-date-num">${dateNum}</div></div>`;
       }
 
-      for (let day = 1; day <= lastDate; day++) {
-        const key = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-        const dayEvents = dayEventsByKey[key] || [];
-        const todayClass = (isCurrentMonth && today.getDate() === day) ? "today" : "";
-        const hasEvents = dayEvents.length > 0;
-        const allPast = hasEvents && dayEvents.every(ev => isPastEvent(ev.datetime));
-        const dow = dayNames[new Date(calYear, calMonth, day).getDay()];
+      function renderCalendarView(talks) {
+        const titleEl = document.getElementById("calMonthTitle");
+        const gridEl = document.getElementById("calendarGrid");
+        const agendaEl = document.getElementById("mobileCalendarAgenda");
+        titleEl.textContent = `${calYear}년 ${calMonth + 1}월`;
 
-        html += `
-          <div
-            class="cal-cell ${todayClass} ${hasEvents ? "has-events" : ""}"
-            ${hasEvents ? `data-date-key="${key}" data-day="${day}" data-dow="${dow}" data-is-today="${isCurrentMonth && today.getDate() === day ? "1" : "0"}"` : ""}
-          >
-            <div class="cal-date-num">${day}</div>
-            ${hasEvents ? `<span class="cal-count-badge ${allPast ? "past" : ""}">${dayEvents.length}건</span>` : ""}
-          </div>
-        `;
-      }
+        const firstDay = new Date(calYear, calMonth, 1).getDay();
+        const lastDate = new Date(calYear, calMonth + 1, 0).getDate();
+        const prevLastDate = new Date(calYear, calMonth, 0).getDate();
 
-      const totalCells = firstDay + lastDate;
-      const trailingCells = (7 - (totalCells % 7)) % 7;
-      for (let i = 1; i <= trailingCells; i++) {
-        html += `<div class="cal-cell other-month"><div class="cal-date-num">${i}</div></div>`;
-      }
+        const today = new Date();
+        const isCurrentMonth = today.getFullYear() === calYear && today.getMonth() === calMonth;
 
-      gridEl.innerHTML = html;
+        const dayNames = ["일", "월", "화", "수", "목", "금", "토"];
+        let html = dayNames.map(d => `<div class="cal-day-name">${d}</div>`).join("");
 
-      const daysWithEvents = [];
-      for (let day = 1; day <= lastDate; day++) {
-        const key = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-        const dayEvents = dayEventsByKey[key] || [];
-        if (dayEvents.length > 0) {
-          daysWithEvents.push({ day, events: dayEvents });
+        Object.keys(dayEventsByKey).forEach(k => delete dayEventsByKey[k]);
+
+        talks.forEach(ev => {
+          const d = parseDateObj(ev.datetime);
+          if (!d) return;
+          const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+          if (!dayEventsByKey[key]) dayEventsByKey[key] = [];
+          dayEventsByKey[key].push(ev);
+        });
+
+        Object.keys(dayEventsByKey).forEach(key => {
+          dayEventsByKey[key].sort((a, b) => {
+            const da = parseDateObj(a.datetime)?.getTime() || 0;
+            const db = parseDateObj(b.datetime)?.getTime() || 0;
+            return da - db;
+          });
+        });
+
+        for (let i = firstDay - 1; i >= 0; i--) {
+          const dateNum = prevLastDate - i;
+          html += `<div class="cal-cell other-month"><div class="cal-date-num">${dateNum}</div></div>`;
+        }
+
+        for (let day = 1; day <= lastDate; day++) {
+          const key = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const dayEvents = dayEventsByKey[key] || [];
+          const todayClass = (isCurrentMonth && today.getDate() === day) ? "today" : "";
+          const hasEvents = dayEvents.length > 0;
+          const allPast = hasEvents && dayEvents.every(ev => isPastEvent(ev.datetime));
+          const dow = dayNames[new Date(calYear, calMonth, day).getDay()];
+
+          html += `
+            <div
+              class="cal-cell ${todayClass} ${hasEvents ? "has-events" : ""}"
+              ${hasEvents ? `data-date-key="${key}" data-day="${day}" data-dow="${dow}" data-is-today="${isCurrentMonth && today.getDate() === day ? "1" : "0"}"` : ""}
+            >
+              <div class="cal-date-num">${day}</div>
+              ${hasEvents ? `<span class="cal-count-badge ${allPast ? "past" : ""}">${dayEvents.length}건</span>` : ""}
+            </div>
+          `;
+        }
+
+        const totalCells = firstDay + lastDate;
+        const trailingCells = (7 - (totalCells % 7)) % 7;
+        for (let i = 1; i <= trailingCells; i++) {
+          html += `<div class="cal-cell other-month"><div class="cal-date-num">${i}</div></div>`;
+        }
+
+        gridEl.innerHTML = html;
+
+        // 모바일 아젠다는 항상 날짜 오름차순(1일 -> 말일)으로 구성해 위로 스크롤하면 전날, 아래로 스크롤하면 다음날이 보이도록 함
+        const daysWithEvents = [];
+        for (let day = 1; day <= lastDate; day++) {
+          const key = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const dayEvents = dayEventsByKey[key] || [];
+          if (dayEvents.length > 0) {
+            daysWithEvents.push({ day, events: dayEvents });
+          }
+        }
+
+        if (daysWithEvents.length === 0) {
+          agendaEl.innerHTML = `<div class="agenda-empty">${calYear}년 ${calMonth + 1}월에 등록된 북토크 일정이 없습니다.</div>`;
+        } else {
+          agendaEl.innerHTML = daysWithEvents.map(({ day, events }) => {
+            const dow = dayNames[new Date(calYear, calMonth, day).getDay()];
+            const isToday = isCurrentMonth && today.getDate() === day;
+            return `
+              <section class="agenda-day-group" data-day="${day}" data-is-today="${isToday ? "1" : "0"}">
+                <div class="agenda-day-header ${isToday ? "today" : ""}">
+                  <span>${calMonth + 1}/${day} (${dow})${isToday ? " · 오늘" : ""}</span>
+                  <span class="agenda-day-count">${events.length}건</span>
+                </div>
+                <div>
+                  ${events.map(ev => {
+                    const pastClass = isPastEvent(ev.datetime) ? "past" : "";
+                    const timeStr = formatTimeOnly(ev.datetime);
+                    const subParts = [timeStr, ev.author, ev.place].filter(Boolean).join(" · ");
+                    return `
+                      <div class="agenda-item ${pastClass}" data-id="${escapeHtml(ev.id)}">
+                        <div class="agenda-item-top">
+                          <span class="badge-region">${escapeHtml(ev.region)}</span>
+                          ${timeStr ? `<span>${escapeHtml(timeStr)}</span>` : ""}
+                        </div>
+                        <div class="agenda-item-title">${escapeHtml(ev.title)}</div>
+                        ${subParts ? `<div class="agenda-item-meta">${escapeHtml(subParts)}</div>` : ""}
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </section>
+            `;
+          }).join("");
+
+          scrollMobileAgendaToToday(calYear, calMonth, daysWithEvents);
         }
       }
 
-      if (sortOrder === "desc") {
-        daysWithEvents.reverse();
-      }
-
-      if (daysWithEvents.length === 0) {
-        agendaEl.innerHTML = `<div class="agenda-empty">${calYear}년 ${calMonth + 1}월에 등록된 북토크 일정이 없습니다.</div>`;
-      } else {
-        agendaEl.innerHTML = daysWithEvents.map(({ day, events }) => {
-          const dow = dayNames[new Date(calYear, calMonth, day).getDay()];
-          const isToday = isCurrentMonth && today.getDate() === day;
-          return `
-            <section class="agenda-day-group">
-              <div class="agenda-day-header ${isToday ? "today" : ""}">
-                <span>${calMonth + 1}/${day} (${dow})${isToday ? " · 오늘" : ""}</span>
-                <span class="agenda-day-count">${events.length}건</span>
-              </div>
-              <div>
-                ${events.map(ev => {
-                  const pastClass = isPastEvent(ev.datetime) ? "past" : "";
-                  const timeStr = formatTimeOnly(ev.datetime);
-                  const subParts = [timeStr, ev.author, ev.place].filter(Boolean).join(" · ");
-                  return `
-                    <div class="agenda-item ${pastClass}" data-id="${escapeHtml(ev.id)}">
-                      <div class="agenda-item-top">
-                        <span class="badge-region">${escapeHtml(ev.region)}</span>
-                        ${timeStr ? `<span>${escapeHtml(timeStr)}</span>` : ""}
-                      </div>
-                      <div class="agenda-item-title">${escapeHtml(ev.title)}</div>
-                      ${subParts ? `<div class="agenda-item-meta">${escapeHtml(subParts)}</div>` : ""}
-                    </div>
-                  `;
-                }).join("")}
-              </div>
-            </section>
-          `;
-        }).join("");
-      }
-    }
 
     function updateModalSideNavUI() {
       const prevBtn = document.getElementById("modalPrevBtn");
