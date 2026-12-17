@@ -43,7 +43,7 @@
     }
 
     .container {
-      max-width: 1160px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -239,23 +239,22 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* Region Tabs */
-    .region-section {
-      margin-top: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+      /* Region Tabs */
+      .region-section {
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
 
-    .region-tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-      max-width: 100%;
-    }
+      .region-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        max-width: 100%;
+      }
+
 
     .region-tabs::-webkit-scrollbar {
       display: none;
@@ -795,7 +794,7 @@
       border: 1px solid var(--border);
     }
 
-    #detailModalCard {
+    .modal-card.is-detail-wide {
       max-width: 720px;
       padding: 28px 32px;
     }
@@ -1098,7 +1097,7 @@
       .modal-stage {
         max-width: 560px;
       }
-      #detailModalCard {
+      .modal-card.is-detail-wide {
         max-width: 520px;
         padding: 24px;
       }
@@ -1215,7 +1214,7 @@
   <div class="modal-backdrop" id="detailModal">
     <div class="modal-stage">
       <button type="button" class="modal-side-nav prev" id="modalPrevBtn" aria-label="이전 북토크" title="이전 북토크 (←)">‹</button>
-      <div class="modal-card" id="detailModalCard">
+      <div class="modal-card is-detail-wide" id="detailModalCard">
         <button type="button" class="modal-close" id="closeDetailModal" aria-label="닫기">×</button>
         <div class="badges" id="modalBadges"></div>
         <h2 class="modal-title" id="modalTitle"></h2>
@@ -2033,7 +2032,10 @@
       }
 
       const modalCard = document.getElementById("detailModalCard");
-      if (modalCard) modalCard.scrollTop = 0;
+      if (modalCard) {
+        modalCard.classList.add("is-detail-wide");
+        modalCard.scrollTop = 0;
+      }
 
       document.getElementById("detailModal").classList.add("show");
     }
