@@ -319,16 +319,15 @@
     /* List View Cards */
     .talk-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+      gap: 16px;
     }
 
     .talk-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
       border-radius: var(--radius);
-      padding: 20px 22px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -341,7 +340,6 @@
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
       border-color: #d4cdc0;
-      border-left-color: var(--accent);
     }
 
     .card-top {
@@ -386,11 +384,11 @@
     }
 
     .card-title {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--text-main);
       line-height: 1.4;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       cursor: pointer;
       transition: color 0.15s ease;
       word-break: keep-all;
@@ -424,7 +422,7 @@
       justify-content: space-between;
       align-items: center;
       padding-top: 12px;
-      border-top: 1px solid var(--surface-muted);
+      border-top: 1px solid var(--border);
       gap: 8px;
     }
 
@@ -780,7 +778,7 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      max-width: 640px;
+      max-width: 840px;
     }
 
     .modal-card {
@@ -795,6 +793,11 @@
       overflow-y: auto;
       overflow-x: hidden;
       border: 1px solid var(--border);
+    }
+
+    #detailModalCard {
+      max-width: 720px;
+      padding: 28px 32px;
     }
 
     .modal-side-nav {
@@ -853,16 +856,17 @@
     }
 
     .modal-title {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
-      margin: 10px 0 14px;
+      margin: 10px 0 16px;
+      padding-right: 36px;
       line-height: 1.35;
       overflow-wrap: anywhere;
       word-break: keep-all;
     }
 
     .modal-image-wrap {
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -883,8 +887,8 @@
       font-size: 14px;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding: 14px 0;
-      margin-bottom: 16px;
+      padding: 16px 0;
+      margin-bottom: 18px;
     }
 
     .modal-info-row {
@@ -894,7 +898,7 @@
     }
 
     .modal-info-label {
-      width: 76px;
+      width: 82px;
       flex-shrink: 0;
       font-weight: 600;
       color: var(--text-muted);
@@ -996,16 +1000,16 @@
     }
 
     .modal-desc {
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--text-sub);
       white-space: pre-line;
-      line-height: 1.6;
+      line-height: 1.65;
       margin-bottom: 8px;
       overflow-wrap: anywhere;
     }
 
     .modal-notice {
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 12px;
       color: var(--text-muted);
       text-align: center;
@@ -1088,6 +1092,16 @@
       gap: 8px;
       justify-content: flex-end;
       flex-wrap: wrap;
+    }
+
+    @media (max-width: 820px) {
+      .modal-stage {
+        max-width: 560px;
+      }
+      #detailModalCard {
+        max-width: 520px;
+        padding: 24px;
+      }
     }
 
     @media (max-width: 680px) {
