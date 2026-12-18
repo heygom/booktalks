@@ -33,7 +33,10 @@ jobs:
 
           // 연도별 탭의 발행 CSV URL을 여기에 추가
           const CSV_URLS = [
-            "https://docs.google.com/spreadsheets/d/e/2PACX-1vREydpcc4Kan6F4-Vwc7RFIs6ibF0H8idbYFQFUSj4Ink-hNop3k3EB3vGacTFzeGuiqdm8EtNlVgQg/pub?gid=1454354106&single=true&output=csv"
+          // 2026년
+            "https://docs.google.com/spreadsheets/d/e/2PACX-1vREydpcc4Kan6F4-Vwc7RFIs6ibF0H8idbYFQFUSj4Ink-hNop3k3EB3vGacTFzeGuiqdm8EtNlVgQg/pub?gid=1454354106&single=true&output=csv",
+            // 2027년
+            "https://docs.google.com/spreadsheets/d/e/2PACX-1vREydpcc4Kan6F4-Vwc7RFIs6ibF0H8idbYFQFUSj4Ink-hNop3k3EB3vGacTFzeGuiqdm8EtNlVgQg/pub?gid=25727000&single=true&output=csv"
           ];
 
           const DATA_DIR = path.join(process.cwd(), "data");
