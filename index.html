@@ -239,6 +239,53 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .saved-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .saved-filter-btn:hover {
+      background: var(--surface-muted);
+      color: var(--text-main);
+      border-color: #c5beb0;
+    }
+
+    .saved-filter-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .saved-count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface-muted);
+      color: var(--text-sub);
+    }
+
+    .saved-filter-btn.active .saved-count-pill {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
     /* Region Tabs */
     .region-section {
       margin-top: 16px;
@@ -314,6 +361,55 @@
       margin-top: 4px;
     }
 
+    .list-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 0 2px;
+    }
+
+    .list-count-text {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    .list-count-text strong {
+      color: var(--text-main);
+      font-weight: 800;
+    }
+
+    .past-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      user-select: none;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .past-toggle-label:hover {
+      background: var(--surface-muted);
+      border-color: #c5beb0;
+    }
+
+    .past-toggle-label input {
+      accent-color: var(--accent);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
     /* List View Cards */
     .talk-grid {
       display: grid;
@@ -338,6 +434,14 @@
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
       border-color: #d4cdc0;
+    }
+
+    .talk-card.past {
+      opacity: 0.72;
+    }
+
+    .talk-card.past:hover {
+      opacity: 0.92;
     }
 
     .card-top {
@@ -373,6 +477,33 @@
       color: var(--warn-text);
       border: 1px solid var(--warn-border);
       white-space: nowrap;
+    }
+
+    .badge-status {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .badge-status.today {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+    }
+
+    .badge-status.soon {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+    }
+
+    .badge-status.past {
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
     }
 
     .card-date {
@@ -417,11 +548,44 @@
 
     .card-footer {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
       align-items: center;
       padding-top: 12px;
       border-top: 1px solid var(--border);
       gap: 8px;
+    }
+
+    .btn-bookmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-bookmark:hover {
+      background: var(--surface-muted);
+      color: var(--text-main);
+      border-color: #c5beb0;
+    }
+
+    .btn-bookmark.is-saved {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+
+    .btn-bookmark svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
     }
 
     .card-actions {
@@ -527,7 +691,7 @@
     .cal-day-name:last-child { color: #1f6f50; }
 
     .cal-cell {
-      min-height: 104px;
+      min-height: 118px;
       min-width: 0;
       padding: 8px;
       border-right: 1px solid var(--border);
@@ -535,10 +699,88 @@
       background: var(--surface);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 6px;
       overflow: hidden;
       transition: background 0.15s ease;
+    }
+
+    .cal-cell-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .cal-events-preview {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .cal-preview-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+      padding: 3px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .cal-preview-item:hover {
+      background: #dcf0e5;
+      border-color: var(--accent);
+    }
+
+    .cal-preview-item.past {
+      background: var(--surface-muted);
+      border-color: var(--border);
+      color: var(--text-sub);
+    }
+
+    .cal-preview-time {
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .cal-preview-item.past .cal-preview-time {
+      color: var(--text-muted);
+    }
+
+    .cal-preview-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cal-more-btn {
+      align-self: flex-start;
+      border: none;
+      background: none;
+      padding: 1px 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .cal-more-btn:hover {
+      text-decoration: underline;
     }
 
     .cal-cell.has-events {
@@ -575,17 +817,18 @@
     }
 
     .cal-count-badge {
-      align-self: flex-start;
+      align-self: center;
       display: inline-flex;
       align-items: center;
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
       border: 1px solid var(--accent-border);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       line-height: 1.2;
+      flex-shrink: 0;
     }
 
     .cal-count-badge.past {
@@ -770,26 +1013,26 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      max-width: 840px;
+      max-width: 1040px;
     }
 
     .modal-card {
       background: var(--surface);
       border-radius: 14px;
-      max-width: 520px;
+      max-width: 540px;
       width: 100%;
       padding: 24px;
       box-shadow: 0 20px 40px rgba(28, 27, 24, 0.2);
       position: relative;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
       overflow-x: hidden;
       border: 1px solid var(--border);
     }
 
     .modal-card.is-detail-wide {
-      max-width: 720px;
-      padding: 28px 32px;
+      max-width: min(900px, calc(100% - 108px));
+      padding: 32px 36px;
     }
 
     .modal-side-nav {
@@ -848,17 +1091,17 @@
     }
 
     .modal-title {
-      font-size: 21px;
+      font-size: 22.5px;
       font-weight: 800;
-      margin: 10px 0 16px;
-      padding-right: 36px;
-      line-height: 1.35;
+      margin: 12px 0 18px;
+      padding-right: 40px;
+      line-height: 1.38;
       overflow-wrap: anywhere;
       word-break: keep-all;
     }
 
     .modal-image-wrap {
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -867,20 +1110,23 @@
 
     .modal-image-wrap img {
       display: block;
-      width: 100%;
+      width: auto;
+      max-width: 100%;
       height: auto;
-      max-height: none;
+      max-height: 68vh;
+      margin: 0 auto;
+      object-fit: contain;
     }
 
     .modal-info-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      font-size: 14px;
+      gap: 12px;
+      font-size: 14.5px;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding: 16px 0;
-      margin-bottom: 18px;
+      padding: 18px 0;
+      margin-bottom: 20px;
     }
 
     .modal-info-row {
@@ -1000,6 +1246,75 @@
       overflow-wrap: anywhere;
     }
 
+    .modal-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-modal-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-modal-action:hover {
+      background: var(--surface-muted);
+      border-color: #c5beb0;
+    }
+
+    .btn-modal-action.is-saved {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+
+    .btn-modal-action svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .toast-msg {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(14px);
+      background: rgba(28, 27, 24, 0.92);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(28, 27, 24, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 200;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     .modal-notice {
       margin-top: 14px;
       font-size: 12px;
@@ -1086,17 +1401,71 @@
       flex-wrap: wrap;
     }
 
-    @media (max-width: 820px) {
+    /* Pagination */
+    .pagination-bar {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .page-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .page-btn:hover:not(:disabled):not(.active) {
+      background: var(--surface-muted);
+      border-color: #c5beb0;
+    }
+
+    .page-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .page-ellipsis {
+      padding: 0 4px;
+      font-size: 13px;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    @media (max-width: 960px) {
       .modal-stage {
-        max-width: 560px;
+        max-width: 100%;
       }
       .modal-card.is-detail-wide {
-        max-width: 520px;
-        padding: 24px;
+        max-width: calc(100% - 96px);
+        padding: 26px 28px;
       }
     }
 
     @media (max-width: 680px) {
+      .modal-card.is-detail-wide {
+        max-width: 100%;
+        padding: 22px 20px;
+      }
       .container {
         padding: 0 18px;
       }
@@ -1148,11 +1517,16 @@
 
       <div class="controls-bar">
         <div class="search-box">
-          <input type="text" id="searchInput" placeholder="작가, 책 제목, 서점명, 지역 검색..." />
+          <input type="text" id="searchInput" placeholder="작가, 책 제목, 서점명, 지역, 주소 검색..." />
           <button type="button" class="clear-search" id="clearSearchBtn" aria-label="검색어 지우기">×</button>
         </div>
 
         <div class="filter-actions">
+          <button type="button" id="savedOnlyBtn" class="saved-filter-btn" aria-pressed="false">
+            <span>★ 찜한 일정</span>
+            <span class="saved-count-pill" id="savedCountPill">0</span>
+          </button>
+
           <select id="sortOrder" class="select-control" aria-label="정렬 기준">
             <option value="asc">일정 빠른순</option>
             <option value="desc">일정 늦은순</option>
@@ -1174,7 +1548,15 @@
 
   <main class="container">
     <div id="listViewContainer">
+      <div class="list-status-bar">
+        <div class="list-count-text" id="listCountText">일정을 불러오는 중...</div>
+        <label class="past-toggle-label">
+          <input type="checkbox" id="includePastCheckbox" />
+          <span>지난 일정 포함</span>
+        </label>
+      </div>
       <div class="talk-grid" id="talkGrid"></div>
+      <nav class="pagination-bar" id="paginationBar" aria-label="페이지 이동"></nav>
     </div>
 
     <div id="calViewContainer" style="display: none;">
@@ -1216,6 +1598,7 @@
           <img id="modalImage" src="" alt="북토크 안내 이미지" />
         </div>
         <div class="modal-desc" id="modalDesc" style="display: none;"></div>
+        <div class="modal-action-bar" id="modalActionBar"></div>
         <p class="modal-notice">※ 기재된 정보는 실제와 다를 수 있으니 정확한 내용은 안내 페이지에서 확인해 주세요.</p>
       </div>
       <button type="button" class="modal-side-nav next" id="modalNextBtn" aria-label="다음 북토크" title="다음 북토크 (→)">›</button>
@@ -1271,11 +1654,15 @@
     </div>
   </div>
 
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
   <script>
     const MANIFEST_URL = "./data/manifest.json";
     const REGION_ORDER_STORAGE_KEY = "booktalk_region_custom_order_v1";
     const SELECTED_REGION_STORAGE_KEY = "booktalk_selected_region_v1";
     const SORT_ORDER_STORAGE_KEY = "booktalk_sort_order_v1";
+    const BOOKMARKS_STORAGE_KEY = "booktalk_bookmarks_v1";
+    const ITEMS_PER_PAGE = 15;
 
     // 구글 폼 연결용 URL (생성 후 주소 입력)
     const REPORT_FORM_URL = "";
@@ -1299,6 +1686,10 @@
     let searchQuery = "";
     let sortOrder = loadSavedSortOrder();
     let currentView = "list";
+    let currentPage = 1;
+    let includePast = false;
+    let savedOnly = false;
+    let bookmarkedIds = loadBookmarkedIds();
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth();
 
@@ -1309,6 +1700,8 @@
 
     let modalNavList = [];
     let modalNavIndex = -1;
+    let currentDetailId = null;
+    let toastTimer = null;
 
     function isMobileViewport() {
       return window.matchMedia("(max-width: 680px)").matches;
@@ -1380,6 +1773,150 @@
       } catch (e) {
         console.warn("지역 순서 저장 실패:", e);
       }
+    }
+
+    function loadBookmarkedIds() {
+      try {
+        const saved = localStorage.getItem(BOOKMARKS_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            return new Set(parsed.map(id => String(id)));
+          }
+        }
+      } catch (e) {
+        console.warn("북마크 로드 실패:", e);
+      }
+      return new Set();
+    }
+
+    function saveBookmarkedIds() {
+      try {
+        localStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify(Array.from(bookmarkedIds)));
+      } catch (e) {
+        console.warn("북마크 저장 실패:", e);
+      }
+    }
+
+    function isBookmarked(id) {
+      return bookmarkedIds.has(String(id));
+    }
+
+    function updateSavedFilterButton() {
+      const btn = document.getElementById("savedOnlyBtn");
+      const countEl = document.getElementById("savedCountPill");
+      if (!btn || !countEl) return;
+      countEl.textContent = String(bookmarkedIds.size);
+      btn.classList.toggle("active", savedOnly);
+      btn.setAttribute("aria-pressed", savedOnly ? "true" : "false");
+    }
+
+    function showToast(message) {
+      const el = document.getElementById("toastMsg");
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+      }, 2400);
+    }
+
+    function toggleBookmark(id) {
+      const key = String(id);
+      let added = false;
+      if (bookmarkedIds.has(key)) {
+        bookmarkedIds.delete(key);
+      } else {
+        bookmarkedIds.add(key);
+        added = true;
+      }
+      saveBookmarkedIds();
+      updateSavedFilterButton();
+      showToast(added ? "찜한 일정에 저장했습니다." : "찜한 일정에서 제거했습니다.");
+      return added;
+    }
+
+    function bookmarkIconSvg(saved) {
+      return saved
+        ? `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.39l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z"/></svg>`
+        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.39l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z"/></svg>`;
+    }
+
+    function syncUrlState({ push = false } = {}) {
+      try {
+        const params = new URLSearchParams();
+        if (currentView === "calendar") {
+          params.set("view", "calendar");
+          params.set("month", `${calYear}-${String(calMonth + 1).padStart(2, "0")}`);
+        } else if (currentPage > 1) {
+          params.set("page", String(currentPage));
+        }
+        if (selectedRegion && selectedRegion !== "전체") {
+          params.set("region", selectedRegion);
+        }
+        if (sortOrder === "desc") {
+          params.set("sort", "desc");
+        }
+        if (searchQuery.trim()) {
+          params.set("q", searchQuery.trim());
+        }
+        if (includePast) {
+          params.set("past", "1");
+        }
+        if (savedOnly) {
+          params.set("saved", "1");
+        }
+        if (currentDetailId) {
+          params.set("id", String(currentDetailId));
+        }
+
+        const qs = params.toString();
+        const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash || ""}`;
+        const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash || ""}`;
+        if (nextUrl === currentUrl) return;
+
+        if (push) {
+          window.history.pushState({ detailId: currentDetailId }, "", nextUrl);
+        } else {
+          window.history.replaceState({ detailId: currentDetailId }, "", nextUrl);
+        }
+      } catch (e) {
+        console.warn("URL 상태 동기화 실패:", e);
+      }
+    }
+
+    function buildShareUrl(itemId) {
+      const url = new URL(window.location.pathname, window.location.origin);
+      url.searchParams.set("id", String(itemId));
+      return url.toString();
+    }
+
+    async function copyShareLink(itemId) {
+      const shareUrl = buildShareUrl(itemId);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+          showToast("북토크 공유 링크를 복사했습니다.");
+          return;
+        }
+      } catch (e) {
+        // fallback below
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = shareUrl;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("북토크 공유 링크를 복사했습니다.");
+      } catch (err) {
+        showToast("링크 복사에 실패했습니다.");
+      }
+      document.body.removeChild(textarea);
     }
 
     function escapeHtml(str) {
@@ -1455,6 +1992,7 @@
       urlEl.textContent = safeUrl;
       reasonsEl.innerHTML = check.reasons.map(r => `<li>${escapeHtml(r)}</li>`).join("");
       document.getElementById("linkConfirmModal").classList.add("show");
+      syncBodyModalLock();
     }
 
     function handleGoogleFormAction(type) {
@@ -1472,6 +2010,7 @@
         ? "독립서점, 도서관, 출판사 등의 북토크 일정을 제보할 수 있는 구글 폼을 준비 중입니다."
         : "사이트 개선 의견이나 일정 수정·오류 제보를 남길 수 있는 구글 폼을 준비 중입니다.";
       document.getElementById("formInfoModal").classList.add("show");
+      syncBodyModalLock();
     }
 
     function sanitizeImageUrl(urlStr) {
@@ -1483,10 +2022,17 @@
 
     function parseDateObj(dateStr) {
       if (!dateStr) return null;
-      const normalized = String(dateStr).trim().replace(" ", "T");
+      const trimmed = String(dateStr).trim();
+      if (/^\d{4}[-./]\d{1,2}[-./]\d{1,2}$/.test(trimmed)) {
+        const parts = trimmed.match(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+        if (parts) {
+          return new Date(Number(parts[1]), Number(parts[2]) - 1, Number(parts[3]));
+        }
+      }
+      const normalized = trimmed.replace(" ", "T");
       const d = new Date(normalized);
       if (!isNaN(d.getTime())) return d;
-      const parts = String(dateStr).match(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+      const parts = trimmed.match(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
       if (parts) {
         return new Date(Number(parts[1]), Number(parts[2]) - 1, Number(parts[3]));
       }
@@ -1499,6 +2045,70 @@
       const todayStart = new Date();
       todayStart.setHours(0, 0, 0, 0);
       return d < todayStart;
+    }
+
+    function getEventStatusBadge(dateStr) {
+      const d = parseDateObj(dateStr);
+      if (!d) return null;
+      const eventDay = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffDays = Math.round((eventDay - today) / (1000 * 60 * 60 * 24));
+      if (diffDays === 0) return { text: "오늘", cls: "today" };
+      if (diffDays > 0 && diffDays <= 3) return { text: `D-${diffDays}`, cls: "soon" };
+      if (diffDays < 0) return { text: "종료", cls: "past" };
+      return null;
+    }
+
+    function isAllDayEvent(dateStr, d) {
+      if (!d) return false;
+      return d.getHours() === 0 && d.getMinutes() === 0;
+    }
+
+    function formatLocalYmd(d) {
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}${mm}${dd}`;
+    }
+
+    function formatUtcIcs(d) {
+      return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+    }
+
+    function buildEventCalendarMeta(item) {
+      const location = [item.place, item.address].filter(Boolean).join(" · ");
+      const detailsParts = [];
+      if (item.author) detailsParts.push(`작가/출연: ${item.author}`);
+      if (item.region) detailsParts.push(`지역: ${item.region}`);
+      if (item.description) detailsParts.push("", item.description.trim());
+      if (item.link) detailsParts.push("", `안내 링크: ${item.link}`);
+      detailsParts.push("", `전국 북토크 캘린더: ${buildShareUrl(item.id)}`);
+      return {
+        location,
+        details: detailsParts.join("\n").trim()
+      };
+    }
+
+    function buildGoogleCalendarUrl(item) {
+      const d = parseDateObj(item.datetime);
+      if (!d) return "";
+      let datesParam = "";
+      if (isAllDayEvent(item.datetime, d)) {
+        const nextDay = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+        datesParam = `${formatLocalYmd(d)}/${formatLocalYmd(nextDay)}`;
+      } else {
+        const end = new Date(d.getTime() + 2 * 60 * 60 * 1000);
+        datesParam = `${formatUtcIcs(d)}/${formatUtcIcs(end)}`;
+      }
+      const { location, details } = buildEventCalendarMeta(item);
+      const url = new URL("https://calendar.google.com/calendar/render");
+      url.searchParams.set("action", "TEMPLATE");
+      url.searchParams.set("text", item.title || "북토크");
+      url.searchParams.set("dates", datesParam);
+      if (location) url.searchParams.set("location", location);
+      if (details) url.searchParams.set("details", details);
+      return url.toString();
     }
 
     function formatDisplayDate(dateStr) {
@@ -1614,8 +2224,61 @@
       }
     }
 
+    async function loadAllAvailableMonths() {
+      const entries = getAvailableMonthEntries();
+      const missing = entries.filter(e => !loadedMonths.has(e.ym));
+      if (missing.length === 0) return;
+      await Promise.all(missing.map(entry => fetchMonthFile(entry)));
+      renderRegionTabs();
+    }
+
+    async function ensureSavedMonthsLoaded() {
+      if (bookmarkedIds.size === 0) return;
+      const entries = getAvailableMonthEntries();
+      const neededYms = new Set();
+      bookmarkedIds.forEach(id => {
+        const m = String(id).match(/^(\d{4}-\d{2})-/);
+        if (m && !loadedMonths.has(m[1])) {
+          neededYms.add(m[1]);
+        }
+      });
+      if (neededYms.size === 0) return;
+      const targets = entries.filter(e => neededYms.has(e.ym));
+      if (targets.length > 0) {
+        await Promise.all(targets.map(entry => fetchMonthFile(entry)));
+        renderRegionTabs();
+      }
+    }
+
+    async function findAndOpenDeepLinkTalk(targetId) {
+      if (!targetId) return;
+      let target = allTalks.find(t => String(t.id) === String(targetId));
+      if (!target) {
+        const ymMatch = String(targetId).match(/^(\d{4}-\d{2})-/);
+        if (ymMatch) {
+          const entry = getAvailableMonthEntries().find(e => e.ym === ymMatch[1]);
+          if (entry && !loadedMonths.has(entry.ym)) {
+            await fetchMonthFile(entry);
+            target = allTalks.find(t => String(t.id) === String(targetId));
+          }
+        }
+      }
+      if (!target) {
+        await loadAllAvailableMonths();
+        target = allTalks.find(t => String(t.id) === String(targetId));
+      }
+      if (target) {
+        renderRegionTabs();
+        renderCurrentView({ skipUrlSync: true });
+        openDetailModal(target, null, { skipUrlSync: true });
+      }
+    }
+
     async function initData() {
       try {
+        const params = new URLSearchParams(window.location.search);
+        const initialId = params.get("id");
+
         const res = await fetch(`${MANIFEST_URL}?t=${Date.now()}`);
         if (!res.ok) throw new Error(`Manifest HTTP ${res.status}`);
         manifestData = await res.json();
@@ -1627,13 +2290,30 @@
         const initialTargets = entries.filter(e => e.ym >= currentYm);
         const targetsToLoad = initialTargets.length > 0 ? initialTargets : entries.slice(-2);
 
+        const targetCalYm = `${calYear}-${String(calMonth + 1).padStart(2, "0")}`;
+        const calEntry = entries.find(e => e.ym === targetCalYm);
+        if (calEntry && !targetsToLoad.some(e => e.ym === calEntry.ym)) {
+          targetsToLoad.push(calEntry);
+        }
+
         await Promise.all(targetsToLoad.map(entry => fetchMonthFile(entry)));
 
+        if (includePast) {
+          await loadAllAvailableMonths();
+        } else if (savedOnly) {
+          await ensureSavedMonthsLoaded();
+        }
+
         renderRegionTabs();
-        renderCurrentView();
+        renderCurrentView({ skipUrlSync: true });
+
+        if (initialId) {
+          await findAndOpenDeepLinkTalk(initialId);
+        }
       } catch (err) {
         console.error("데이터 초기화 오류:", err);
         renderRegionTabs();
+        document.getElementById("listCountText").textContent = "일정을 불러오지 못했습니다.";
         document.getElementById("talkGrid").innerHTML = `
           <div class="state-box" style="grid-column: 1 / -1;">
             <p>데이터 파일을 불러오는 중 오류가 발생했습니다.</p>
@@ -1696,6 +2376,7 @@
 
       container.querySelectorAll(".region-chip").forEach(btn => {
         btn.addEventListener("click", () => {
+          currentPage = 1;
           saveSelectedRegion(btn.getAttribute("data-region"));
           renderRegionTabs();
           renderCurrentView();
@@ -1706,9 +2387,10 @@
     function getFilteredTalks() {
       const q = searchQuery.toLowerCase().trim();
       const filtered = allTalks.filter(item => {
-        if (currentView !== "calendar" && isPastEvent(item.datetime)) return false;
+        if (currentView !== "calendar" && !includePast && isPastEvent(item.datetime)) return false;
+        if (savedOnly && !isBookmarked(item.id)) return false;
         const matchRegion = selectedRegion === "전체" || item.region === selectedRegion;
-        const matchQuery = !q || [item.title, item.author, item.place, item.region]
+        const matchQuery = !q || [item.title, item.author, item.place, item.region, item.address, item.description]
           .some(field => String(field).toLowerCase().includes(q));
         return matchRegion && matchQuery;
       });
@@ -1720,22 +2402,34 @@
       });
     }
 
-    function renderCurrentView() {
+    function renderCurrentView({ skipUrlSync = false } = {}) {
       const talks = getFilteredTalks();
       if (currentView === "list") {
         renderListView(talks);
       } else {
         renderCalendarView(talks);
       }
+      if (!skipUrlSync) {
+        syncUrlState({ push: false });
+      }
+    }
+
+    function renderStatusBadgeHtml(dateStr) {
+      const status = getEventStatusBadge(dateStr);
+      if (!status) return "";
+      return `<span class="badge-status ${status.cls}">${escapeHtml(status.text)}</span>`;
     }
 
     function createTalkCardHtml(item) {
+      const past = isPastEvent(item.datetime);
+      const saved = isBookmarked(item.id);
       return `
-        <article class="talk-card">
+        <article class="talk-card ${past ? "past" : ""}">
           <div>
             <div class="card-top">
               <div class="badges">
                 <span class="badge-region">${escapeHtml(item.region)}</span>
+                ${renderStatusBadgeHtml(item.datetime)}
               </div>
               <span class="card-date">${escapeHtml(formatDisplayDate(item.datetime))}</span>
             </div>
@@ -1746,6 +2440,10 @@
             </div>
           </div>
           <div class="card-footer">
+            <button type="button" class="btn-bookmark ${saved ? "is-saved" : ""}" data-id="${escapeHtml(item.id)}" aria-pressed="${saved ? "true" : "false"}">
+              ${bookmarkIconSvg(saved)}
+              <span>${saved ? "찜함" : "찜하기"}</span>
+            </button>
             <div class="card-actions">
               <button type="button" class="btn-detail" data-id="${escapeHtml(item.id)}">상세 보기</button>
             </div>
@@ -1754,18 +2452,99 @@
       `;
     }
 
-    function renderListView(talks) {
-      const grid = document.getElementById("talkGrid");
-      if (talks.length === 0) {
-        grid.innerHTML = `
-          <div class="state-box" style="grid-column: 1 / -1;">
-            <p>조건에 맞는 예정된 북토크 일정이 없습니다.</p>
-          </div>
-        `;
+    function buildPaginationItems(page, totalPages) {
+      if (totalPages <= 7) {
+        return Array.from({ length: totalPages }, (_, i) => i + 1);
+      }
+      const pages = [1];
+      const start = Math.max(2, page - 1);
+      const end = Math.min(totalPages - 1, page + 1);
+      if (start > 2) pages.push("...");
+      for (let p = start; p <= end; p++) {
+        pages.push(p);
+      }
+      if (end < totalPages - 1) pages.push("...");
+      pages.push(totalPages);
+      return pages;
+    }
+
+    function renderPaginationBar(totalItems) {
+      const bar = document.getElementById("paginationBar");
+      if (!bar) return;
+      const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
+      if (totalItems === 0 || totalPages <= 1) {
+        bar.innerHTML = "";
+        bar.style.display = "none";
         return;
       }
 
-      grid.innerHTML = talks.map(item => createTalkCardHtml(item)).join("");
+      const items = buildPaginationItems(currentPage, totalPages);
+      const pageButtonsHtml = items.map(item => {
+        if (item === "...") {
+          return `<span class="page-ellipsis" aria-hidden="true">…</span>`;
+        }
+        const isActive = item === currentPage;
+        return `
+          <button
+            type="button"
+            class="page-btn ${isActive ? "active" : ""}"
+            data-page="${item}"
+            ${isActive ? 'aria-current="page"' : ""}
+          >${item}</button>
+        `;
+      }).join("");
+
+      bar.innerHTML = `
+        <button type="button" class="page-btn" data-page="${currentPage - 1}" ${currentPage <= 1 ? "disabled" : ""} aria-label="이전 페이지">이전</button>
+        ${pageButtonsHtml}
+        <button type="button" class="page-btn" data-page="${currentPage + 1}" ${currentPage >= totalPages ? "disabled" : ""} aria-label="다음 페이지">다음</button>
+      `;
+      bar.style.display = "flex";
+    }
+
+    function renderListView(talks) {
+      const grid = document.getElementById("talkGrid");
+      const countEl = document.getElementById("listCountText");
+      const totalPages = Math.max(1, Math.ceil(talks.length / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      if (countEl) {
+        const hasSearch = searchQuery.trim().length > 0;
+        const pageSuffix = (talks.length > 0 && totalPages > 1) ? ` · ${currentPage}/${totalPages} 페이지` : "";
+        if (savedOnly) {
+          countEl.innerHTML = `찜한 북토크 <strong>${talks.length}</strong>건${pageSuffix}`;
+        } else if (hasSearch) {
+          countEl.innerHTML = `검색 결과 <strong>${talks.length}</strong>건${pageSuffix}`;
+        } else if (includePast) {
+          countEl.innerHTML = `전체 북토크 <strong>${talks.length}</strong>건 (지난 일정 포함)${pageSuffix}`;
+        } else {
+          countEl.innerHTML = `예정된 북토크 <strong>${talks.length}</strong>건${pageSuffix}`;
+        }
+      }
+
+      if (talks.length === 0) {
+        let emptyMsg = "조건에 맞는 예정된 북토크 일정이 없습니다.";
+        if (savedOnly) {
+          emptyMsg = includePast
+            ? "찜한 북토크 일정이 없습니다. 관심 있는 일정의 '찜하기' 버튼을 눌러보세요."
+            : "예정된 찜한 북토크 일정이 없습니다. '지난 일정 포함'을 켜면 지난 찜한 일정도 확인할 수 있습니다.";
+        } else if (includePast) {
+          emptyMsg = "조건에 맞는 북토크 일정이 없습니다.";
+        }
+        grid.innerHTML = `
+          <div class="state-box" style="grid-column: 1 / -1;">
+            <p>${emptyMsg}</p>
+          </div>
+        `;
+        renderPaginationBar(0);
+        return;
+      }
+
+      const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+      const pageTalks = talks.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+      grid.innerHTML = pageTalks.map(item => createTalkCardHtml(item)).join("");
+      renderPaginationBar(talks.length);
     }
 
     function openDayEventsModal(key, day, dow, isToday) {
@@ -1787,7 +2566,10 @@
         return `
           <div class="day-event-card ${pastClass}" data-id="${escapeHtml(ev.id)}" data-date-key="${escapeHtml(key)}">
             <div class="day-event-top">
-              <span class="badge-region">${escapeHtml(ev.region)}</span>
+              <div class="badges">
+                <span class="badge-region">${escapeHtml(ev.region)}</span>
+                ${renderStatusBadgeHtml(ev.datetime)}
+              </div>
               <span>${timeStr ? escapeHtml(timeStr) : `${calMonth + 1}/${day} (${dayNames[new Date(calYear, calMonth, day).getDay()]})`}</span>
             </div>
             <div class="day-event-title">${escapeHtml(ev.title)}</div>
@@ -1797,6 +2579,7 @@
       }).join("");
 
       document.getElementById("dayEventsModal").classList.add("show");
+      syncBodyModalLock();
     }
 
     function scrollMobileAgendaToToday(year, monthIndex, daysWithEvents) {
@@ -1878,14 +2661,37 @@
         const hasEvents = dayEvents.length > 0;
         const allPast = hasEvents && dayEvents.every(ev => isPastEvent(ev.datetime));
         const dow = dayNames[new Date(calYear, calMonth, day).getDay()];
+        const previewEvents = dayEvents.slice(0, 2);
+        const remainingCount = dayEvents.length - previewEvents.length;
+
+        const previewHtml = previewEvents.map(ev => {
+          const evPast = isPastEvent(ev.datetime);
+          const timeStr = formatTimeOnly(ev.datetime);
+          return `
+            <button
+              type="button"
+              class="cal-preview-item ${evPast ? "past" : ""}"
+              data-id="${escapeHtml(ev.id)}"
+              data-date-key="${key}"
+              title="${escapeHtml(ev.title)}"
+            >
+              ${timeStr && timeStr !== "00:00" ? `<span class="cal-preview-time">${escapeHtml(timeStr)}</span>` : ""}
+              <span class="cal-preview-title">${escapeHtml(ev.title)}</span>
+            </button>
+          `;
+        }).join("");
 
         html += `
           <div
             class="cal-cell ${todayClass} ${hasEvents ? "has-events" : ""}"
             ${hasEvents ? `data-date-key="${key}" data-day="${day}" data-dow="${dow}" data-is-today="${isCurrentMonth && today.getDate() === day ? "1" : "0"}"` : ""}
           >
-            <div class="cal-date-num">${day}</div>
-            ${hasEvents ? `<span class="cal-count-badge ${allPast ? "past" : ""}">${dayEvents.length}건</span>` : ""}
+            <div class="cal-cell-head">
+              <div class="cal-date-num">${day}</div>
+              ${hasEvents ? `<span class="cal-count-badge ${allPast ? "past" : ""}">${dayEvents.length}건</span>` : ""}
+            </div>
+            ${hasEvents ? `<div class="cal-events-preview">${previewHtml}</div>` : ""}
+            ${remainingCount > 0 ? `<button type="button" class="cal-more-btn">+${remainingCount}건 더보기</button>` : ""}
           </div>
         `;
       }
@@ -1928,6 +2734,7 @@
                     <div class="agenda-item ${pastClass}" data-id="${escapeHtml(ev.id)}">
                       <div class="agenda-item-top">
                         <span class="badge-region">${escapeHtml(ev.region)}</span>
+                        ${renderStatusBadgeHtml(ev.datetime)}
                         ${timeStr ? `<span>${escapeHtml(timeStr)}</span>` : ""}
                       </div>
                       <div class="agenda-item-title">${escapeHtml(ev.title)}</div>
@@ -1960,7 +2767,34 @@
       nextBtn.disabled = modalNavIndex >= modalNavList.length - 1;
     }
 
-    function openDetailModal(item, navContextList = null) {
+    function renderModalActionBar(item) {
+      const actionBar = document.getElementById("modalActionBar");
+      if (!actionBar) return;
+      const saved = isBookmarked(item.id);
+      const gcalUrl = buildGoogleCalendarUrl(item);
+
+      actionBar.innerHTML = `
+        <button type="button" class="btn-modal-action ${saved ? "is-saved" : ""}" id="modalBookmarkBtn" data-id="${escapeHtml(item.id)}" aria-pressed="${saved ? "true" : "false"}">
+          ${bookmarkIconSvg(saved)}
+          <span>${saved ? "찜한 일정" : "찜하기"}</span>
+        </button>
+        <button type="button" class="btn-modal-action" id="modalShareBtn" data-id="${escapeHtml(item.id)}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>공유 링크 복사</span>
+        </button>
+        ${gcalUrl ? `
+          <a href="${escapeHtml(gcalUrl)}" target="_blank" rel="noopener noreferrer" class="btn-modal-action">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Google 캘린더</span>
+          </a>
+        ` : ""}
+      `;
+    }
+
+    function openDetailModal(item, navContextList = null, { skipUrlSync = false, pushHistory = true } = {}) {
+      const wasOpen = Boolean(currentDetailId);
+      currentDetailId = String(item.id);
+
       if (Array.isArray(navContextList) && navContextList.length > 0) {
         modalNavList = navContextList;
       } else if (!modalNavList.some(t => String(t.id) === String(item.id))) {
@@ -1971,6 +2805,7 @@
 
       document.getElementById("modalBadges").innerHTML = `
         <span class="badge-region">${escapeHtml(item.region)}</span>
+        ${renderStatusBadgeHtml(item.datetime)}
       `;
       document.getElementById("modalTitle").textContent = item.title;
 
@@ -2052,6 +2887,8 @@
         descEl.style.display = "none";
       }
 
+      renderModalActionBar(item);
+
       const modalCard = document.getElementById("detailModalCard");
       if (modalCard) {
         modalCard.classList.add("is-detail-wide");
@@ -2059,13 +2896,31 @@
       }
 
       document.getElementById("detailModal").classList.add("show");
+      syncBodyModalLock();
+      if (!skipUrlSync) {
+        syncUrlState({ push: !wasOpen && pushHistory });
+      }
+    }
+
+    function closeDetailModal({ fromPopState = false } = {}) {
+      document.getElementById("detailModal").classList.remove("show");
+      currentDetailId = null;
+      syncBodyModalLock();
+      if (!fromPopState) {
+        syncUrlState({ push: false });
+      }
+    }
+
+    function syncBodyModalLock() {
+      const hasOpenModal = Boolean(document.querySelector(".modal-backdrop.show"));
+      document.body.style.overflow = hasOpenModal ? "hidden" : "";
     }
 
     function navigateDetailModal(step) {
       if (!modalNavList || modalNavList.length === 0) return;
       const nextIdx = modalNavIndex + step;
       if (nextIdx < 0 || nextIdx >= modalNavList.length) return;
-      openDetailModal(modalNavList[nextIdx], modalNavList);
+      openDetailModal(modalNavList[nextIdx], modalNavList, { pushHistory: false });
     }
 
     function renderOrderModalList() {
@@ -2098,9 +2953,64 @@
       });
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
+    function applyUrlParamsToState() {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get("q");
+      const region = params.get("region");
+      const sort = params.get("sort");
+      const view = params.get("view");
+      const month = params.get("month");
+      const past = params.get("past");
+      const saved = params.get("saved");
+      const pageParam = Number(params.get("page"));
+
+      if (q !== null) searchQuery = q;
+      if (region && region.trim()) selectedRegion = region.trim();
+      if (sort === "asc" || sort === "desc") sortOrder = sort;
+      currentView = view === "calendar" ? "calendar" : "list";
+      currentPage = (!isNaN(pageParam) && pageParam >= 1) ? Math.floor(pageParam) : 1;
+      includePast = past === "1" || past === "true";
+      savedOnly = saved === "1" || saved === "true";
+
+      if (month && /^\d{4}-\d{2}$/.test(month)) {
+        const [yStr, mStr] = month.split("-");
+        const y = Number(yStr);
+        const m = Number(mStr) - 1;
+        if (!isNaN(y) && !isNaN(m) && m >= 0 && m <= 11) {
+          calYear = y;
+          calMonth = m;
+        }
+      }
+    }
+
+    function syncControlsToState() {
       const sortOrderSelect = document.getElementById("sortOrder");
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const includePastCheckbox = document.getElementById("includePastCheckbox");
+      const listViewBtn = document.getElementById("listViewBtn");
+      const calViewBtn = document.getElementById("calViewBtn");
+      const listViewContainer = document.getElementById("listViewContainer");
+      const calViewContainer = document.getElementById("calViewContainer");
+
       sortOrderSelect.value = sortOrder;
+      searchInput.value = searchQuery;
+      clearSearchBtn.style.display = searchQuery ? "block" : "none";
+      includePastCheckbox.checked = includePast;
+      updateSavedFilterButton();
+
+      const isCal = currentView === "calendar";
+      listViewBtn.classList.toggle("active", !isCal);
+      calViewBtn.classList.toggle("active", isCal);
+      listViewContainer.style.display = isCal ? "none" : "block";
+      calViewContainer.style.display = isCal ? "block" : "none";
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      applyUrlParamsToState();
+      syncControlsToState();
+
+      const sortOrderSelect = document.getElementById("sortOrder");
 
       const siteTitleBtn = document.getElementById("siteTitleBtn");
       if (siteTitleBtn) {
@@ -2117,7 +3027,10 @@
       });
 
       const formInfoModal = document.getElementById("formInfoModal");
-      const closeFormInfo = () => formInfoModal.classList.remove("show");
+      const closeFormInfo = () => {
+        formInfoModal.classList.remove("show");
+        syncBodyModalLock();
+      };
       document.getElementById("closeFormInfoModal").addEventListener("click", closeFormInfo);
       document.getElementById("closeFormInfoBtn").addEventListener("click", closeFormInfo);
       formInfoModal.addEventListener("click", e => {
@@ -2133,19 +3046,42 @@
       const searchInput = document.getElementById("searchInput");
       const clearSearchBtn = document.getElementById("clearSearchBtn");
       searchInput.addEventListener("input", e => {
+        currentPage = 1;
         searchQuery = e.target.value;
         clearSearchBtn.style.display = searchQuery ? "block" : "none";
         renderCurrentView();
       });
 
       clearSearchBtn.addEventListener("click", () => {
+        currentPage = 1;
         searchQuery = "";
         searchInput.value = "";
         clearSearchBtn.style.display = "none";
         renderCurrentView();
       });
 
+      document.getElementById("savedOnlyBtn").addEventListener("click", async () => {
+        currentPage = 1;
+        savedOnly = !savedOnly;
+        updateSavedFilterButton();
+        if (savedOnly) {
+          await ensureSavedMonthsLoaded();
+        }
+        renderCurrentView();
+      });
+
+      document.getElementById("includePastCheckbox").addEventListener("change", async e => {
+        currentPage = 1;
+        includePast = e.target.checked;
+        if (includePast) {
+          document.getElementById("listCountText").textContent = "지난 일정을 불러오는 중...";
+          await loadAllAvailableMonths();
+        }
+        renderCurrentView();
+      });
+
       sortOrderSelect.addEventListener("change", e => {
+        currentPage = 1;
         saveSortOrder(e.target.value);
         renderCurrentView();
       });
@@ -2203,20 +3139,22 @@
       });
 
       const dayEventsModal = document.getElementById("dayEventsModal");
-      document.getElementById("closeDayEventsModal").addEventListener("click", () => {
+      const closeDayEvents = () => {
         dayEventsModal.classList.remove("show");
-      });
+        syncBodyModalLock();
+      };
+      document.getElementById("closeDayEventsModal").addEventListener("click", closeDayEvents);
       dayEventsModal.addEventListener("click", e => {
-        if (e.target === dayEventsModal) dayEventsModal.classList.remove("show");
+        if (e.target === dayEventsModal) closeDayEvents();
       });
 
       const detailModal = document.getElementById("detailModal");
       const detailModalCard = document.getElementById("detailModalCard");
       document.getElementById("closeDetailModal").addEventListener("click", () => {
-        detailModal.classList.remove("show");
+        closeDetailModal();
       });
       detailModal.addEventListener("click", e => {
-        if (e.target === detailModal) detailModal.classList.remove("show");
+        if (e.target === detailModal) closeDetailModal();
       });
 
       document.getElementById("modalPrevBtn").addEventListener("click", () => {
@@ -2273,6 +3211,33 @@
 
       document.addEventListener("keydown", e => {
         const linkConfirmOpen = document.getElementById("linkConfirmModal").classList.contains("show");
+        if (e.key === "Escape") {
+          if (linkConfirmOpen) {
+            pendingSafeUrl = "";
+            document.getElementById("linkConfirmModal").classList.remove("show");
+            syncBodyModalLock();
+            return;
+          }
+          if (detailModal.classList.contains("show")) {
+            closeDetailModal();
+            return;
+          }
+          if (dayEventsModal.classList.contains("show")) {
+            dayEventsModal.classList.remove("show");
+            syncBodyModalLock();
+            return;
+          }
+          if (formInfoModal.classList.contains("show")) {
+            formInfoModal.classList.remove("show");
+            syncBodyModalLock();
+            return;
+          }
+          if (document.getElementById("orderModal").classList.contains("show")) {
+            document.getElementById("orderModal").classList.remove("show");
+            syncBodyModalLock();
+            return;
+          }
+        }
         if (!detailModal.classList.contains("show") || linkConfirmOpen) return;
         if (e.key === "ArrowLeft") {
           e.preventDefault();
@@ -2283,10 +3248,39 @@
         }
       });
 
+      window.addEventListener("popstate", async () => {
+        applyUrlParamsToState();
+        syncControlsToState();
+        renderRegionTabs();
+        if (currentView === "calendar") {
+          await ensureMonthLoadedForCalendar(calYear, calMonth);
+        }
+        if (includePast) {
+          await loadAllAvailableMonths();
+        } else if (savedOnly) {
+          await ensureSavedMonthsLoaded();
+        }
+        renderCurrentView({ skipUrlSync: true });
+
+        const params = new URLSearchParams(window.location.search);
+        const targetId = params.get("id");
+        if (targetId) {
+          const target = allTalks.find(t => String(t.id) === String(targetId));
+          if (target) {
+            openDetailModal(target, null, { skipUrlSync: true });
+          } else {
+            await findAndOpenDeepLinkTalk(targetId);
+          }
+        } else if (detailModal.classList.contains("show")) {
+          closeDetailModal({ fromPopState: true });
+        }
+      });
+
       const linkConfirmModal = document.getElementById("linkConfirmModal");
       const closeLinkConfirm = () => {
         pendingSafeUrl = "";
         linkConfirmModal.classList.remove("show");
+        syncBodyModalLock();
       };
       document.getElementById("closeLinkConfirmModal").addEventListener("click", closeLinkConfirm);
       document.getElementById("cancelLinkConfirmBtn").addEventListener("click", closeLinkConfirm);
@@ -2302,16 +3296,19 @@
       });
 
       const orderModal = document.getElementById("orderModal");
+      const closeOrderModal = () => {
+        orderModal.classList.remove("show");
+        syncBodyModalLock();
+      };
       document.getElementById("openOrderModalBtn").addEventListener("click", () => {
         tempOrderList = getOrderedRegions();
         renderOrderModalList();
         orderModal.classList.add("show");
+        syncBodyModalLock();
       });
-      document.getElementById("closeOrderModal").addEventListener("click", () => {
-        orderModal.classList.remove("show");
-      });
+      document.getElementById("closeOrderModal").addEventListener("click", closeOrderModal);
       orderModal.addEventListener("click", e => {
-        if (e.target === orderModal) orderModal.classList.remove("show");
+        if (e.target === orderModal) closeOrderModal();
       });
       document.getElementById("resetOrderBtn").addEventListener("click", () => {
         saveCustomRegionOrder([]);
@@ -2322,7 +3319,7 @@
       document.getElementById("saveOrderBtn").addEventListener("click", () => {
         saveCustomRegionOrder(tempOrderList);
         renderRegionTabs();
-        orderModal.classList.remove("show");
+        closeOrderModal();
       });
 
       document.addEventListener("click", (e) => {
@@ -2330,6 +3327,48 @@
         if (linkBtn) {
           const targetUrl = linkBtn.getAttribute("data-safe-url");
           handleExternalLinkClick(targetUrl);
+          return;
+        }
+
+        const bookmarkBtn = e.target.closest(".btn-bookmark, #modalBookmarkBtn");
+        if (bookmarkBtn) {
+          const id = bookmarkBtn.getAttribute("data-id");
+          toggleBookmark(id);
+          renderCurrentView({ skipUrlSync: true });
+          if (currentDetailId && String(currentDetailId) === String(id)) {
+            const currentItem = allTalks.find(t => String(t.id) === String(id));
+            if (currentItem) renderModalActionBar(currentItem);
+          }
+          return;
+        }
+
+        const shareBtn = e.target.closest("#modalShareBtn");
+        if (shareBtn) {
+          const id = shareBtn.getAttribute("data-id");
+          copyShareLink(id);
+          return;
+        }
+
+        const pageBtn = e.target.closest(".page-btn");
+        if (pageBtn && !pageBtn.disabled) {
+          const nextPage = Number(pageBtn.getAttribute("data-page"));
+          if (!isNaN(nextPage) && nextPage >= 1 && nextPage !== currentPage) {
+            currentPage = nextPage;
+            renderCurrentView();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+          return;
+        }
+
+        const calPreviewBtn = e.target.closest(".cal-preview-item");
+        if (calPreviewBtn) {
+          const id = calPreviewBtn.getAttribute("data-id");
+          const dateKey = calPreviewBtn.getAttribute("data-date-key");
+          const target = allTalks.find(t => String(t.id) === String(id));
+          if (target) {
+            const contextList = (dateKey && dayEventsByKey[dateKey]) ? dayEventsByKey[dateKey] : getFilteredTalks();
+            openDetailModal(target, contextList);
+          }
           return;
         }
 
